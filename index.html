@@ -334,7 +334,8 @@ aside.on{transform:none}
    ========================================================= */
 const SHOP = {
   name: "Épicerie Maman Ruth",
-  whatsapp: "",            // ex. "22890000000" (indicatif + numéro, sans + ni espaces)
+  whatsapp: "22890095010", // contact principal : commandes et conseils (indicatif + numéro, sans + ni espaces)
+  support: "22890461217",  // contact support / service client
   city: "Lomé, Togo",
   currency: "FCFA"
 };
@@ -415,6 +416,7 @@ const CREDITS = [["Curcuma","Herusutimbul","CC BY-SA 4.0","Kunyit_Bubuk.jpg"],["
 
 const FAQ = [
   ["Comment passer commande ?", "Ajoutez vos épices au panier, remplissez votre nom et votre numéro, puis appuyez sur « Envoyer ma demande ». Votre commande arrive sur notre WhatsApp et nous vous répondons pour confirmer."],
+  ["Un souci avec ma commande ?", "Écrivez à notre service client sur WhatsApp au +228 90 46 12 17. Pour commander ou demander un conseil, utilisez le +228 90 09 50 10."],
   ["Comment se fait le paiement ?", "Pour l'instant, le paiement se fait après confirmation de la commande, selon le moyen convenu avec nous (mobile money ou à la livraison)."],
   ["Livrez-vous à l'étranger ?", "Oui ! Nous livrons partout dans le monde : Afrique, France et Europe, Amérique et ailleurs. Indiquez votre pays et votre ville dans la commande, nous vous donnons le délai et le prix d'envoi du colis."],
   ["Comment conserver mes épices ?", "Dans un pot bien fermé, à l'abri de la chaleur, de la lumière et de l'humidité. Elles garderont tout leur goût plus longtemps."]
@@ -522,7 +524,8 @@ $("#adviceForm").addEventListener("submit", e => {
 $("#credits").innerHTML = "Photos d'illustration issues de Wikimedia Commons, utilisées sous leurs licences libres : " + CREDITS.map(c => `<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[3])}" rel="noopener" style="color:#C9D6CC">${esc(c[0])}</a> © ${esc(c[1])} (${esc(c[2])})`).join(" · ") + ".";
 $("#faqList").innerHTML = FAQ.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
 $("#bestRow").innerHTML = PRODUCTS.filter(p => p.badge === "best").slice(0, 4).map(card).join("");
-$("#fWa").textContent = "WhatsApp : " + (SHOP.whatsapp ? "+" + SHOP.whatsapp : "numéro à ajouter");
+const fmt = n => "+" + n.replace(/^(\d{3})(\d{2})(\d{2})(\d{2})(\d{2})$/, "$1 $2 $3 $4 $5");
+$("#fWa").innerHTML = `Commandes : <a href="https://wa.me/${SHOP.whatsapp}" rel="noopener" style="color:#fff">${fmt(SHOP.whatsapp)}</a><br>Service client : <a href="https://wa.me/${SHOP.support}" rel="noopener" style="color:#fff">${fmt(SHOP.support)}</a>`;
 $("#fCity").textContent = SHOP.city;
 $("#legal").textContent = "© " + new Date().getFullYear() + " " + SHOP.name + " · Tous droits réservés";
 renderShop(); renderCart();
