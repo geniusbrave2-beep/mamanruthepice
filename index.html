@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épicerie Maman Ruth</title>
+<meta name="claude:search" content="Boutique en ligne d'épices de cuisine pour l'Épicerie Maman Ruth. Les visiteurs parcourent les épices par catégorie, les ajoutent au panier et envoient leur demande de commande par WhatsApp. Page claire avec bocaux d'épices illustrés, vert profond et safran, dans l'esprit d'une épicerie fine en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#121A15);--soft:light-dark(#F6F3EC,#1B2620);--card:light-dark(#FFFFFF,#1F2B24);--ink:light-dark(#1C1B17,#F1EDE4);--mute:light-dark(#5F5A50,#B9B4A8);--line:light-dark(#E6E0D3,#2F3D34);--green:light-dark(#1F4A33,#8FC7A2);--deep:#173826;--saffron:#E9A23B;--red:light-dark(#B83F26,#E3785E);--glass:light-dark(#EFEBE2,#2A372F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Outfit',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.08;margin:0;color:var(--green)}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--deep);color:#FFF;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.15)}:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.jar{position:relative;aspect-ratio:3/4;width:100%;border-radius:16% 16% 12% 12%;background:var(--glass);overflow:hidden}
+.jar::before{content:"";position:absolute;inset:0 0 auto;height:17%;background:var(--deep);border-radius:0 0 6px 6px}
+.jar i{position:absolute;inset:auto 8% 6%;height:62%;border-radius:10px;background:var(--c);background-image:radial-gradient(rgba(0,0,0,.14) 1.2px,transparent 1.6px),radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.4px);background-size:9px 9px,7px 7px;background-position:0 0,4px 3px}
+.jar b{position:absolute;left:12%;right:12%;top:30%;background:#FFFDF7;color:#1C1B17;font:600 11px/1.2 'Outfit',sans-serif;text-align:center;padding:5px 3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.promo{background:var(--deep);color:#F3EFE6;text-align:center;font-size:14px;padding:9px 16px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
+.logo{font-family:'Young Serif',serif;font-size:22px;color:var(--green);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:20px;font-size:15px}nav a{text-decoration:none}nav a:hover{color:var(--red)}
+.cartbtn{position:relative;width:46px;height:46px;border-radius:50%;border:0;background:var(--deep);color:#fff;display:grid;place-items:center;cursor:pointer}
+.cartbtn span{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--saffron);color:#1C1B17;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+@media(max-width:860px){nav{display:none}}
+</style>
+<div class="promo" id="promo">Livraison dans le monde entier : Afrique, Europe, France, Amérique… · Commande simple par WhatsApp</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" id="logo">Épicerie Maman Ruth</a>
+    <nav aria-label="Menu principal"><a href="#categories">Catégories</a><a href="#boutique">Boutique</a><a href="#catalogue">Catalogue</a><a href="#conseil">Conseil</a><a href="#histoire">Notre histoire</a></nav>
+    <button class="cartbtn" id="openCart" aria-label="Ouvrir le panier"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span id="count">0</span></button>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--soft)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(36px,5.4vw,56px)}
+.hero p{font-size:18px;color:var(--mute);max-width:30em;margin:18px 0 26px}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;padding:20px 20px 30px;border-radius:28px;background:var(--card);box-shadow:0 20px 50px -30px rgba(0,0,0,.35)}
+.shelf img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;display:block}.shelf img:nth-child(2n){transform:translateY(-14px)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.tile{border-radius:18px;padding:14px 16px;text-decoration:none;font-weight:600;display:flex;justify-content:space-between;align-items:center;min-height:56px;color:#1C1B17}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Le vrai goût de la cuisine de maman</h1>
+      <p>Épices pures, mélanges maison, herbes et piments, choisis avec soin et prêts à parfumer tous vos plats.</p>
+      <a class="btn" href="#boutique">Découvrir la boutique</a>
+      <div class="tiles">
+        <a class="tile" href="#boutique" data-go="Épices pures" style="background:#F6DDA8">Épices pures <span aria-hidden="true">→</span></a>
+        <a class="tile" href="#boutique" data-go="Mélanges maison" style="background:#F3C7B6">Mélanges maison <span aria-hidden="true">→</span></a>
+        <a class="tile" href="#boutique" data-go="Saveurs d'Afrique" style="background:#E6D3B8">Saveurs d'Afrique <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="shelf" aria-hidden="true">
+      <img src="img/curcuma.jpg" alt=""><img src="img/piment.jpg" alt=""><img src="img/anis.jpg" alt=""><img src="img/soumbala.jpg" alt="">
+      <img src="img/cannelle.jpg" alt=""><img src="img/bissap.jpg" alt=""><img src="img/girofle.jpg" alt=""><img src="img/poivrepays.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+<style>
+section.block{padding:64px 0 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.head h2{font-size:clamp(28px,3.6vw,40px)}
+.note{font-size:13px;color:var(--mute)}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card .pic{background:var(--soft);border-radius:14px;padding:16px 26%;position:relative}
+.card .pic.ph{padding:0;overflow:hidden}.card .pic.ph img.ph{aspect-ratio:4/3;border-radius:0}.card .pic img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+img.ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.badge{position:absolute;z-index:2;left:10px;top:10px;background:var(--deep);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px}
+.badge.new{background:var(--saffron);color:#1C1B17}
+.card h3{font-family:'Outfit',sans-serif;font-weight:600;font-size:17px;color:var(--ink)}
+.card p{margin:0;font-size:14px;color:var(--mute);line-height:1.4}
+.buy{display:flex;gap:8px;align-items:center;margin-top:auto}
+.buy select{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 8px;font-size:15px}
+.price{font-weight:700;font-size:17px}
+.add{min-height:46px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:600;cursor:pointer}
+.add:hover{filter:brightness(1.1)}
+@media(max-width:980px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card .pic{padding:12px 20%}}
+</style>
+<style>
+.world{background:var(--deep);color:#F1EDE4}
+.world .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding-top:26px;padding-bottom:26px}
+.world h2{color:#fff;font-size:clamp(24px,3vw,32px)}
+.places{display:flex;flex-wrap:wrap;gap:8px}
+.places span{border:1px solid #3F6A50;border-radius:999px;padding:8px 14px;font-size:14px}
+</style>
+<section class="world" aria-label="Livraison internationale">
+  <div class="wrap">
+    <div><h2>Nous livrons dans le monde entier</h2><div style="color:#C9D6CC;margin-top:6px">Vos épices de chez nous, envoyées en colis jusqu'à votre porte.</div></div>
+    <div class="places"><span>Togo &amp; Afrique</span><span>France</span><span>Europe</span><span>États-Unis &amp; Canada</span><span>Partout ailleurs</span></div>
+  </div>
+</section>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cat{border:0;border-radius:22px;padding:20px;min-height:150px;text-align:left;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:12px;align-items:end;color:#1C1B17}
+.cat>span>b{font:22px/1.1 'Young Serif',serif;display:block;margin-bottom:6px}.cat small{font-size:14px;opacity:.8}
+.cat:hover{transform:translateY(-2px)}.cat{transition:transform .15s}
+@media(max-width:760px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat{grid-template-columns:minmax(0,1fr);min-height:0}.cat .jar{display:none}}
+</style>
+<section class="block wrap" id="categories">
+  <div class="head"><h2>Nos catégories</h2><span class="note">Choisissez un rayon pour voir ses produits</span></div>
+  <div class="cats" id="catTiles"></div>
+</section>
+
+<section class="block wrap" id="best">
+  <div class="head"><h2>Nos meilleures ventes</h2><span class="note">Prix d'exemple, à remplacer par les vrais</span></div>
+  <div class="row" id="bestRow"></div>
+</section>
+
+<style>
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:46px;background:var(--bg)}
+.search input{border:0;background:transparent;font-size:16px;outline:none;width:200px}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+@media(max-width:700px){.search{margin-left:0;width:100%}.search input{width:100%}}
+</style>
+<section class="block wrap" id="boutique">
+  <div class="head"><h2>Parcourez nos saveurs</h2><span class="note" id="shown"></span></div>
+  <div class="tools">
+    <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap" role="group" aria-label="Catégories"></div>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Chercher une épice…" aria-label="Chercher une épice"></label>
+  </div>
+  <div class="row" id="grid"></div>
+</section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.look{border-radius:24px;overflow:hidden;background:var(--soft);display:flex;flex-direction:column}
+.look .img{aspect-ratio:4/3;position:relative;background:var(--g);display:grid;place-items:center;overflow:hidden}
+.look .img img{width:100%;height:100%;object-fit:cover;display:block}
+.bowl{width:64%;aspect-ratio:2/1;border-radius:0 0 999px 999px;background:#F7F2E8;position:relative;box-shadow:0 18px 30px -16px rgba(0,0,0,.45)}
+.bowl::before{content:"";position:absolute;left:6%;right:6%;top:-16%;height:46%;border-radius:50%;background:var(--sauce)}
+.bowl::after{content:"";position:absolute;left:18%;right:18%;top:-12%;height:30%;border-radius:50%;background-image:radial-gradient(var(--dust) 2px,transparent 2.6px);background-size:11px 9px;opacity:.95}
+.look .txt{padding:18px 20px 22px}
+.look h3{font-size:24px;margin-bottom:4px}.look .tag{font-size:13px;color:var(--red);font-weight:600;margin-bottom:10px}
+.look ul{margin:10px 0 0;padding-left:18px;color:var(--mute);font-size:15px}.look li{margin-bottom:4px}
+.look p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:980px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.gal{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="block wrap" id="catalogue">
+  <div class="head"><div><h2>Le catalogue des saveurs</h2><p class="note" style="margin:6px 0 0;font-size:15px">Pas de vente ici : seulement la beauté de nos épices, comment elles subliment vos plats, et ce qu'elles apportent au quotidien.</p></div></div>
+  <div class="gal" id="gal"></div>
+  <p class="note" style="margin-top:14px">Les bienfaits décrits viennent des usages traditionnels et de la cuisine ; ils ne remplacent pas l'avis d'un professionnel de santé.</p>
+</section>
+
+<style>
+.advice{margin-top:72px;background:var(--saffron);color:#1C1B17}
+.advice .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;padding-top:56px;padding-bottom:56px;align-items:start}
+.advice h2{color:#1C1B17;font-size:clamp(30px,4vw,44px)}
+.advice p{font-size:18px;margin:14px 0 0}
+.aform{background:#FFFDF7;border-radius:24px;padding:22px;display:grid;gap:12px;color:#1C1B17}
+.aform label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.aform input,.aform select,.aform textarea{border:1px solid #E2D9C6;border-radius:12px;padding:11px 12px;font-size:16px;background:#fff;color:#1C1B17}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #E2D9C6;background:#fff;color:#1C1B17;cursor:pointer;font-size:15px}
+.pill[aria-pressed=true]{background:#173826;border-color:#173826;color:#fff}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.advice .wrap{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="advice" id="conseil">
+  <div class="wrap">
+    <div>
+      <h2>Besoin d'un conseil ? On vous propose les bonnes épices</h2>
+      <p>Dites-nous ce que vous cuisinez, et Maman Ruth vous répond sur WhatsApp avec une sélection adaptée à votre plat, vos goûts et votre budget.</p>
+      <p style="font-size:15px;margin-top:18px">Gratuit et sans obligation d'achat.</p>
+    </div>
+    <form class="aform" id="adviceForm" novalidate>
+      <div><div style="font-size:14px;font-weight:500;margin-bottom:6px">Vous préparez…</div><div class="pills" id="dishes"></div></div>
+      <div class="two">
+        <label>Goût souhaité<select id="aTaste"><option>Doux</option><option selected>Relevé</option><option>Très piquant</option></select></label>
+        <label>Pour combien de personnes ?<input id="aPeople" inputmode="numeric" placeholder="ex. 6"></label>
+      </div>
+      <label>Racontez-nous (facultatif)<textarea id="aMsg" rows="3" placeholder="ex. Je veux réussir une sauce arachide pour un anniversaire"></textarea></label>
+      <div class="two">
+        <label>Votre nom<input id="aName" autocomplete="name"></label>
+        <label>Votre WhatsApp<input id="aPhone" type="tel" autocomplete="tel"></label>
+      </div>
+      <div class="err" id="aErr" role="alert"></div>
+      <button class="btn" type="submit">Recevoir une suggestion sur WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<style>
+.steps{background:var(--deep);color:#F1EDE4;padding:60px 0}
+.steps h2{color:#fff;text-align:center;font-size:clamp(28px,3.6vw,40px);margin-bottom:34px}
+.stepl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
+.step{text-align:center}
+.step div{width:58px;height:58px;border-radius:50%;background:var(--saffron);color:#1C1B17;display:grid;place-items:center;margin:0 auto 12px;font:22px 'Young Serif',serif}
+.step b{display:block;font-size:18px;margin-bottom:4px}.step span{color:#C9D6CC;font-size:15px}
+@media(max-width:760px){.stepl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="steps" id="etapes">
+  <div class="wrap">
+    <h2>Du marché à votre cuisine</h2>
+    <div class="stepl">
+      <div class="step"><div>1</div><b>Sélection</b><span>Les meilleures épices, choisies au marché</span></div>
+      <div class="step"><div>2</div><b>Préparation</b><span>Triées, séchées, moulues et mélangées à la main</span></div>
+      <div class="step"><div>3</div><b>Emballage</b><span>Mises en sachet ou en pot, bien fermées</span></div>
+      <div class="step"><div>4</div><b>Livraison</b><span>Partout dans le monde, de Lomé à Paris ou New York</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.photo{aspect-ratio:4/5;border-radius:24px;background:var(--soft);display:grid;place-items:center;color:var(--mute);font-size:15px;text-align:center;padding:20px;border:2px dashed var(--line)}
+.story p{font-size:17px;color:var(--mute);margin:16px 0 0}
+@media(max-width:760px){.story{grid-template-columns:minmax(0,1fr)}.photo{aspect-ratio:16/10}}
+</style>
+<section class="block wrap" id="histoire">
+  <div class="story">
+    <div class="photo" id="photo">Ajoutez ici une photo de Maman Ruth ou de la boutique</div>
+    <div>
+      <h2 style="font-size:clamp(28px,3.6vw,40px)">Notre histoire</h2>
+      <p id="storyText">Texte d'exemple : chez Maman Ruth, les épices, c'est une affaire de famille. Chaque produit est choisi comme pour sa propre cuisine, pour que vos sauces, grillades et ragoûts aient le goût de la maison.</p>
+      <p class="note" style="margin-top:10px">Texte d'exemple, à remplacer par la vraie histoire.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rev{background:var(--soft);border-radius:18px;padding:20px}
+.rev p{margin:0 0 10px}.rev b{font-size:14px}
+@media(max-width:760px){.reviews{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="block wrap" id="avis" hidden>
+  <div class="head"><h2>Ce que disent nos clients</h2></div>
+  <div class="reviews" id="reviews"></div>
+</section>
+
+<style>
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:500;list-style:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--red)}.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 14px;color:var(--mute)}
+</style>
+<section class="block wrap" id="faq">
+  <h2 style="font-size:clamp(28px,3.6vw,40px);margin-bottom:12px">Questions fréquentes</h2>
+  <div class="faq" id="faqList"></div>
+</section>
+
+<style>
+footer{background:#0F2318;color:#C9D6CC;margin-top:72px;padding:44px 0 28px}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer h3{color:#fff;font-size:20px;margin-bottom:8px}footer p{margin:0 0 4px}
+.legal{border-top:1px solid #24402F;margin-top:28px;padding-top:16px;font-size:13px;grid-column:1/-1}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer>
+  <div class="wrap">
+    <div><h3 id="fName">Épicerie Maman Ruth</h3><p>Épices, mélanges et herbes pour la cuisine de tous les jours. Livraison dans le monde entier.</p></div>
+    <div><h3>Contact</h3><p id="fWa"></p><p id="fCity"></p></div>
+    <div><h3>Suivez-nous</h3><p>Facebook · Instagram · TikTok</p></div>
+    <details class="legal" style="cursor:pointer"><summary>Crédits photos</summary><p style="margin-top:8px;font-size:12px;line-height:1.6" id="credits"></p></details>
+    <div class="legal" id="legal" style="border:0;margin-top:0;padding-top:0"></div>
+  </div>
+</footer>
+
+<style>
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.veil.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:50;transform:translateX(100%);transition:transform .25s ease-out;display:flex;flex-direction:column}
+aside.on{transform:none}
+.ahead{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.ahead h2{font-size:26px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:20px}
+.abody{flex:1;overflow-y:auto;padding:16px 20px}
+.line{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .jar b{display:none}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.form{display:grid;gap:10px;margin-top:18px}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.form input,.form textarea{border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px;background:var(--bg)}
+.afoot{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:700}
+.wa{background:#1E8E4E}
+.err{color:var(--red);font-size:14px;min-height:1em}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;z-index:60;transition:transform .25s;font-weight:500}
+.toast.on{transform:translate(-50%,0)}
+</style>
+<div class="veil" id="veil"></div>
+<aside id="cart" aria-label="Panier" aria-hidden="true">
+  <div class="ahead"><h2>Votre panier</h2><button class="x" id="closeCart" aria-label="Fermer le panier">×</button></div>
+  <div class="abody">
+    <div id="lines"></div>
+    <form class="form" id="orderForm" novalidate>
+      <label>Votre nom<input id="cName" autocomplete="name" required></label>
+      <label>Téléphone / WhatsApp<input id="cPhone" type="tel" autocomplete="tel" required></label>
+      <label>Pays et ville de livraison<input id="cCity" autocomplete="address-level2" placeholder="ex. Lomé, Togo · Paris, France"></label>
+      <label>Message (facultatif)<textarea id="cNote" rows="2"></textarea></label>
+    </form>
+  </div>
+  <div class="afoot">
+    <div class="total"><span>Total</span><span id="total">0 FCFA</span></div>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn wa" id="send" type="button">Envoyer ma demande sur WhatsApp</button>
+    <span class="note">Le paiement se fait après confirmation de la commande.</span>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* =========================================================
+   RÉGLAGES DE LA BOUTIQUE — modifiez ici
+   ========================================================= */
+const SHOP = {
+  name: "Épicerie Maman Ruth",
+  whatsapp: "",            // ex. "22890000000" (indicatif + numéro, sans + ni espaces)
+  city: "Lomé, Togo",
+  currency: "FCFA"
+};
+
+/* LISTE DES PRODUITS — ajoutez, retirez ou changez les lignes.
+   sizes : [taille, prix]   badge : "best" (meilleure vente), "new" (nouveau) ou ""
+   color : couleur de l'épice dans le bocal   image : lien d'une photo (facultatif) */
+const PRODUCTS = [
+  {id:"curcuma",    name:"Curcuma en poudre",      cat:"Épices pures",      color:"#E3A21A", badge:"best", desc:"Doux et parfumé, il colore riz et sauces.", image:"img/curcuma.jpg", sizes:[["100 g",800],["250 g",1800]]},
+  {id:"gingembre",  name:"Gingembre en poudre",    cat:"Épices pures",      color:"#C9A465", badge:"best", desc:"Chaud et piquant, pour sauces, jus et marinades.", image:"img/gingembre.jpg", sizes:[["100 g",800],["250 g",1800]]},
+  {id:"piment",     name:"Piment rouge en poudre", cat:"Piments & poivres", color:"#B5341C", badge:"best", desc:"Bien fort, pour relever tous les plats.", image:"img/piment.jpg", sizes:[["100 g",700],["250 g",1600]]},
+  {id:"ail",        name:"Ail en poudre",          cat:"Épices pures",      color:"#E4D6B5", badge:"best", desc:"Tout le goût de l'ail, sans éplucher.", image:"img/ail.jpg", sizes:[["100 g",900],["250 g",2000]]},
+  {id:"poivre",     name:"Poivre noir moulu",      cat:"Piments & poivres", color:"#3A2E26", badge:"",     desc:"Le classique de toutes les cuisines.", image:"img/poivre.jpg", sizes:[["100 g",1200],["250 g",2700]]},
+  {id:"poivreb",    name:"Poivre blanc",           cat:"Piments & poivres", color:"#D8CBB2", badge:"",     desc:"Plus doux, idéal pour les sauces claires.", image:"img/poivreb.jpg", sizes:[["100 g",1300]]},
+  {id:"pimentsec",  name:"Piment sec entier",      cat:"Piments & poivres", color:"#9E2A16", badge:"",     desc:"À écraser ou à laisser infuser dans la sauce.", image:"img/pimentsec.jpg", sizes:[["100 g",600],["250 g",1400]]},
+  {id:"cumin",      name:"Cumin",                  cat:"Épices pures",      color:"#9C7A44", badge:"",     desc:"Terreux et chaud, pour viandes et légumes.", image:"img/cumin.jpg", sizes:[["100 g",1000]]},
+  {id:"cannelle",   name:"Cannelle",               cat:"Épices pures",      color:"#7A4A26", badge:"",     desc:"Pour bouillies, gâteaux et boissons.", image:"img/cannelle.jpg", sizes:[["100 g",1200]]},
+  {id:"girofle",    name:"Clou de girofle",        cat:"Épices pures",      color:"#4A2C1E", badge:"",     desc:"Intense, pour le riz, les viandes et le thé.", image:"img/girofle.jpg", sizes:[["50 g",900]]},
+  {id:"muscade",    name:"Noix de muscade",        cat:"Épices pures",      color:"#8B5A35", badge:"",     desc:"Entière, à râper au dernier moment.", image:"img/muscade.jpg", sizes:[["5 noix",1000]]},
+  {id:"anis",       name:"Anis étoilé",            cat:"Épices pures",      color:"#5B3624", badge:"new",  desc:"Parfum doux et anisé, pour sauces et boissons.", image:"img/anis.jpg", sizes:[["50 g",1000]]},
+  {id:"soumbala",   name:"Soumbala",               cat:"Saveurs d'Afrique", color:"#4F3A2A", badge:"best", desc:"Le goût profond des sauces de chez nous.", image:"img/soumbala.jpg", sizes:[["100 g",700],["250 g",1600]]},
+  {id:"akpi",       name:"Akpi (djansang)",        cat:"Saveurs d'Afrique", color:"#8A6D46", badge:"",     desc:"Graines grillées pour épaissir et parfumer.", image:"img/akpi.jpg", sizes:[["100 g",1500]]},
+  {id:"poivrepays", name:"Poivre de Guinée",       cat:"Saveurs d'Afrique", color:"#2E2620", badge:"new",  desc:"Graines de paradis, poivrées et citronnées.", image:"img/poivrepays.jpg", sizes:[["50 g",1000]]},
+  {id:"crevette",   name:"Crevettes séchées moulues", cat:"Saveurs d'Afrique", color:"#C77B4A", badge:"", desc:"Pour donner du goût aux sauces et légumes.", image:"img/crevette.jpg", sizes:[["100 g",1500]]},
+  {id:"thym",       name:"Thym séché",             cat:"Herbes & feuilles",            color:"#5E7A3A", badge:"",     desc:"Pour grillades, sauces tomate et ragoûts.", image:"img/thym.jpg", sizes:[["50 g",600]]},
+  {id:"laurier",    name:"Feuilles de laurier",    cat:"Herbes & feuilles",            color:"#7C8F4E", badge:"",     desc:"Une ou deux feuilles suffisent.", image:"img/laurier.jpg", sizes:[["30 g",500]]},
+  {id:"persil",     name:"Persil séché",           cat:"Herbes & feuilles",            color:"#4E7A34", badge:"",     desc:"Frais et vert, pour finir vos plats.", sizes:[["50 g",700]]},
+  {id:"basilic",    name:"Basilic africain (tchayo)", cat:"Herbes & feuilles",         color:"#3F6A2E", badge:"new",  desc:"Feuilles séchées très parfumées.", image:"img/basilic.jpg", sizes:[["50 g",700]]},
+  {id:"selim",      name:"Poivre de Selim (kili)", cat:"Saveurs d'Afrique", color:"#3B2A20", badge:"new",  desc:"Gousses fumées et musquées, pour sauces, bouillons et café Touba.", image:"img/selim.jpg", sizes:[["50 g",1000],["100 g",1800]]},
+  {id:"penja",      name:"Poivre de Penja",        cat:"Piments & poivres", color:"#2B2420", badge:"",     desc:"Le grand poivre du Cameroun, fin et parfumé.", image:"img/penja.jpg", sizes:[["50 g",2500]]},
+  {id:"fenugrec",   name:"Fenugrec en poudre",     cat:"Épices pures",      color:"#C79A45", badge:"",     desc:"Notes de noisette et de caramel pour sauces et ragoûts.", image:"img/fenugrec.jpg", sizes:[["100 g",1000]]},
+  {id:"moringa",    name:"Moringa en poudre",      cat:"Herbes & feuilles", color:"#6F8F2E", badge:"new",  desc:"Feuilles séchées moulues, à ajouter aux sauces et jus.", image:"img/moringa.jpg", sizes:[["100 g",1500]]},
+  {id:"bissap",     name:"Bissap (hibiscus séché)", cat:"Infusions & boissons", color:"#7E1530", badge:"best", desc:"Pour un jus de bissap bien rouge et rafraîchissant.", image:"img/bissap.jpg", sizes:[["100 g",700],["250 g",1500]]},
+  {id:"kinkeliba",  name:"Kinkeliba",              cat:"Infusions & boissons", color:"#6B5A2E", badge:"",  desc:"Les feuilles de la tisane du matin en Afrique de l'Ouest.", sizes:[["50 g",800]]},
+  {id:"citronnelle",name:"Citronnelle séchée",     cat:"Infusions & boissons", color:"#9CA85A", badge:"",  desc:"Pour tisanes, thé et marinades citronnées.", image:"img/citronnelle.jpg", sizes:[["50 g",600]]},
+  {id:"baobab",     name:"Poudre de baobab (pain de singe)", cat:"Infusions & boissons", color:"#E8DCC0", badge:"", desc:"Pour le jus de bouye, acidulé et doux.", image:"img/baobab.jpg", sizes:[["100 g",1200]]},
+  {id:"poisson",    name:"Mélange poisson braisé", cat:"Mélanges maison",   color:"#C2652D", badge:"best", desc:"Notre mélange maison pour le poisson à la braise.", sizes:[["100 g",1200],["250 g",2700]]},
+  {id:"poulet",     name:"Mélange poulet braisé",  cat:"Mélanges maison",   color:"#B8562A", badge:"new",  desc:"Ail, gingembre, piment et herbes, prêt à frotter.", image:"img/poulet.jpg", sizes:[["100 g",1200],["250 g",2700]]},
+  {id:"sauce",      name:"Mélange sauce tomate",   cat:"Mélanges maison",   color:"#A8432A", badge:"",     desc:"Tout ce qu'il faut pour une bonne sauce rouge.", image:"img/sauce.jpg", sizes:[["100 g",1000]]},
+  {id:"curry",      name:"Curry maison",           cat:"Mélanges maison",   color:"#D08B1F", badge:"",     desc:"Doux et équilibré, pour riz et poulet.", sizes:[["100 g",1100]]},
+  {id:"coffret",    name:"Coffret découverte",     cat:"Mélanges maison",   color:"#E9A23B", badge:"new",  desc:"6 petits pots pour goûter nos best-sellers.", sizes:[["6 pots",6000]]}
+];
+
+/* AVIS CLIENTS — ajoutez seulement de vrais avis. La section reste cachée tant que la liste est vide.
+   ex. {text:"Très bon soumbala !", who:"Afi, Lomé"} */
+const REVIEWS = [];
+
+/* COULEURS DES CATÉGORIES */
+const CAT_COLORS = {"Épices pures":"#F6DDA8","Piments & poivres":"#F3C7B6","Saveurs d'Afrique":"#E6D3B8","Herbes & feuilles":"#CFE0C6","Mélanges maison":"#F5D3A6","Infusions & boissons":"#EBC4CF"};
+
+/* CATALOGUE DES SAVEURS (pas de vente) — image : lien ou fichier de la photo */
+const LOOKBOOK = [
+  {title:"Curcuma", img:"img/L_curcuma.jpg", tag:"L'or des sauces et du riz", sauce:"#E6A11E", dust:"#B5341C", bg:"#F6E3B4", image:"",
+   text:"Une pincée suffit à donner une couleur dorée au riz, aux sauces et aux soupes.",
+   good:["Couleur naturelle, sans colorant ajouté","Contient de la curcumine, étudiée pour ses effets antioxydants","Traditionnellement utilisé pour le confort digestif"]},
+  {title:"Gingembre", img:"img/gingembre.jpg", tag:"Le coup de chaleur", sauce:"#C98A3A", dust:"#F2D9A0", bg:"#F3DCC0", image:"",
+   text:"Dans le jus, les marinades ou les sauces, il réveille tout le plat.",
+   good:["Réchauffe et parfume les boissons maison","Utilisé depuis toujours contre les petites nausées","Donne du peps aux viandes et poissons"]},
+  {title:"Soumbala", img:"img/soumbala.jpg", tag:"Le goût profond de chez nous", sauce:"#7A4E2A", dust:"#3B2A1E", bg:"#E9D7BF", image:"",
+   text:"Graines de néré fermentées : un goût riche qui remplace les cubes industriels.",
+   good:["Saveur intense et naturelle, sans additifs","Les graines de néré sont riches en protéines","Un savoir-faire transmis de mère en fille"]},
+  {title:"Piment", img:"img/L_piment.jpg", tag:"Le feu de la sauce", sauce:"#B5341C", dust:"#F2C14E", bg:"#F5CDBF", image:"",
+   text:"Frais, sec ou en poudre, il donne caractère et chaleur à chaque assiette.",
+   good:["Riche en vitamine C quand il est frais","Relève les plats sans ajouter de sel","Indispensable des sauces et grillades"]},
+  {title:"Bissap", img:"img/L_bissap.jpg", tag:"Le rouge qui rafraîchit", sauce:"#7E1530", dust:"#F6E7EA", bg:"#EBC4CF", image:"",
+   text:"Infusé puis refroidi, l'hibiscus donne le célèbre jus rouge de fête.",
+   good:["Boisson naturellement rafraîchissante","Riche en anthocyanes, pigments antioxydants","Se boit aussi chaud, en tisane"]},
+  {title:"Clou de girofle", img:"img/L_girofle.jpg", tag:"Le parfum des grandes occasions", sauce:"#8C5A2B", dust:"#4A2C1E", bg:"#E8D2BC", image:"",
+   text:"Avec le laurier et le gingembre, il parfume le riz au gras et les grandes marmites de fête.",
+   good:["Arôme puissant : très peu suffit","Utilisé traditionnellement pour l'haleine fraîche","Se marie avec cannelle et gingembre dans les boissons"]}
+];
+
+/* PROPOSITIONS DE PLATS pour le formulaire de conseil */
+const DISHES = ["Sauce / ragoût","Grillade / braise","Riz","Poisson","Soupe","Boisson / tisane","Autre"];
+
+/* CRÉDITS PHOTOS (Wikimedia Commons) — à garder tant que ces photos sont utilisées */
+const CREDITS = [["Curcuma","Herusutimbul","CC BY-SA 4.0","Kunyit_Bubuk.jpg"],["Gingembre","Mark Turnauckas","CC BY 3.0","Ginger_Root_(179871501).jpeg"],["Piment","Ajay Suresh","CC BY 2.0","Red_Chili_Powder_(Lall_Mirch)_(49695826571).jpg"],["Ail","John Phelan","CC BY-SA 3.0","Garlic_Powder,_Penzeys_Spices,_Arlington_Heights_MA.jpg"],["Poivre noir","Susan Slater","CC BY-SA 4.0","Black_pepper_(ground).jpg"],["Poivre blanc","Fumikas Sagisavas","CC0","White_peppercorns.jpg"],["Piment sec","Dudva","CC0","Dried_red_chillies_in_Jaipur.jpg"],["Cumin","Misterneedlemouse","CC0","Whole_Cumin_Seeds.jpg"],["Cannelle","Simon A. Eugster","CC BY-SA 3.0","Cinnamomum_verum_spices.jpg"],["Clou de girofle","Sanjay Acharya","CC BY-SA 4.0","Clove_close_up.jpg"],["Muscade","Ganesh Mohan T","CC BY-SA 4.0","Nutmeg_from_Kerala.jpg"],["Anis étoilé","Sanjay Acharya","CC BY-SA 4.0","Dried_Star_Anise_Fruit_Seeds.jpg"],["Soumbala","Jacoma226","CC BY-SA 4.0","Soumbala_burkinabè.jpg"],["Akpi","Laurie E. Clark & Terry C. H. Sunderland","Domaine public","Njansang.jpg"],["Poivre de Guinée","Shaddiii","CC BY-SA 3.0","Grains_of_paradise_(Aframomum_melegueta).jpg"],["Crevettes séchées","Fumikas Sagisavas","CC0","Dried_shrimp_medium_size.jpg"],["Thym","Wikimedia Commons","CC BY-SA 1.0","Thyme-spice.jpg"],["Laurier","Misterneedlemouse","CC0","Whole_Bay_Leaves.jpg"],["Basilic africain","Rison Thumboor","CC BY 2.0","Ocimum_gratissimum_(21913853081).jpg"],["Poivre de Selim","Wikimedia Commons","CC BY 2.0","Xylopiaaethiopica.jpg"],["Poivre de Penja","Didier Descouens","CC BY-SA 4.0","Piper_nigrum_Dried_fruits_with_and_without_pericarp_-_Penja_Cameroun.jpg"],["Fenugrec","சந்திரகலா","CC BY-SA 4.0","Fenugreek_Seeds_01.jpg"],["Moringa","CNEcija12345","CC BY-SA 4.0","Moringa_oleifera_powder.jpg"],["Bissap","পাপৰি বৰা","CC BY-SA 4.0","Dried_hibiscus_flowers_2.jpg"],["Citronnelle","Steffen Bauer (SaatPilot)","CC BY 4.0","Cymbopogon_flexuosus_(East_Indian_lemongrass),_harvested_stalks_(SaatPilot).jpg"],["Baobab","T.K. Naliaka","CC BY-SA 4.0","Baobab_fruit_pulp_-_dry_detail.jpg"],["Poulet braisé","Zak Le Messager","CC BY-SA 4.0","Poulet_braisé_oignons.jpg"],["Ragoût tomate","KISUMAR123","CC0","Tomato_Stew_img.jpg"],["Riz au curcuma","Elmer Centeno Guevarra","CC BY-SA 4.0","TURMERIC_RICE_AROZZ_VALENCIANA.jpg"],["Soupe pimentée","Salma kyari","CC BY-SA 4.0","Fish_pepper_soup.jpg"],["Jus de bissap","Kalamuh 045","CC BY-SA 4.0","Jus_de_bouye,_gingembre_et_bissap_01.jpg"],["Riz jollof","Queen Murja10","CC BY-SA 4.0","Ghana_Jollof_Rice_with_Chicken.jpg"]];
+
+const FAQ = [
+  ["Comment passer commande ?", "Ajoutez vos épices au panier, remplissez votre nom et votre numéro, puis appuyez sur « Envoyer ma demande ». Votre commande arrive sur notre WhatsApp et nous vous répondons pour confirmer."],
+  ["Comment se fait le paiement ?", "Pour l'instant, le paiement se fait après confirmation de la commande, selon le moyen convenu avec nous (mobile money ou à la livraison)."],
+  ["Livrez-vous à l'étranger ?", "Oui ! Nous livrons partout dans le monde : Afrique, France et Europe, Amérique et ailleurs. Indiquez votre pays et votre ville dans la commande, nous vous donnons le délai et le prix d'envoi du colis."],
+  ["Comment conserver mes épices ?", "Dans un pot bien fermé, à l'abri de la chaleur, de la lumière et de l'humidité. Elles garderont tout leur goût plus longtemps."]
+];
+/* ========================================================= */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => n.toLocaleString("fr-FR").replace(/ | /g, " ") + " " + SHOP.currency;
+const CATS = ["Tout", ...new Set(PRODUCTS.map(p => p.cat))];
+let cat = "Tout", query = "", cart = [];
+try { cart = JSON.parse(localStorage.getItem("emr-cart") || "[]").filter(l => PRODUCTS.some(p => p.id === l.id)); } catch (e) { cart = []; }
+
+const jar = p => p.image
+  ? `<img class="ph" src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`
+  : `<div class="jar" style="--c:${esc(p.color)}"><i></i><b>${esc(p.name.split(" ")[0])}</b></div>`;
+
+const card = p => `<article class="card">
+  <div class="pic${p.image ? " ph" : ""}">${p.badge ? `<span class="badge ${p.badge === "new" ? "new" : ""}">${p.badge === "new" ? "Nouveau" : "Meilleure vente"}</span>` : ""}${jar(p)}</div>
+  <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+  <div class="buy">${p.sizes.length > 1
+    ? `<select aria-label="Taille pour ${esc(p.name)}" data-size="${p.id}">${p.sizes.map((s, i) => `<option value="${i}">${esc(s[0])} · ${money(s[1])}</option>`).join("")}</select>`
+    : `<span class="price">${money(p.sizes[0][1])}</span><span class="note">${esc(p.sizes[0][0])}</span>`}</div>
+  <button class="add" data-add="${p.id}">Ajouter au panier</button>
+</article>`;
+
+function renderShop() {
+  $("#chips").innerHTML = CATS.map(c => `<button class="chip" aria-pressed="${c === cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  const q = query.trim().toLowerCase();
+  const list = PRODUCTS.filter(p => (cat === "Tout" || p.cat === cat) && (!q || (p.name + " " + p.desc).toLowerCase().includes(q)));
+  $("#grid").innerHTML = list.length ? list.map(card).join("") : `<div class="empty" style="grid-column:1/-1">Aucune épice trouvée. Essayez un autre mot.</div>`;
+  $("#shown").textContent = list.length + " produit" + (list.length > 1 ? "s" : "");
+}
+
+function save() { try { localStorage.setItem("emr-cart", JSON.stringify(cart)); } catch (e) {} }
+function lineTotal(l) { const p = PRODUCTS.find(x => x.id === l.id); return (p.sizes[l.s] || p.sizes[0])[1] * l.q; }
+
+function renderCart() {
+  const n = cart.reduce((a, l) => a + l.q, 0);
+  $("#count").textContent = n;
+  $("#lines").innerHTML = cart.length ? cart.map((l, i) => {
+    const p = PRODUCTS.find(x => x.id === l.id), s = p.sizes[l.s] || p.sizes[0];
+    return `<div class="line">${jar(p)}<div><b>${esc(p.name)}</b><div class="note">${esc(s[0])} · ${money(s[1])}</div></div>
+      <div class="qty"><button data-dec="${i}" aria-label="Retirer un ${esc(p.name)}">−</button><span>${l.q}</span><button data-inc="${i}" aria-label="Ajouter un ${esc(p.name)}">+</button></div></div>`;
+  }).join("") : `<p class="empty">Votre panier est vide.<br>Ajoutez vos épices préférées.</p>`;
+  $("#total").textContent = money(cart.reduce((a, l) => a + lineTotal(l), 0));
+  save();
+}
+
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1800); }
+function openCart(on) { $("#cart").classList.toggle("on", on); $("#veil").classList.toggle("on", on); $("#cart").setAttribute("aria-hidden", !on); if (on) $("#closeCart").focus(); }
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-add],[data-cat],[data-go],[data-inc],[data-dec]");
+  if (!t) return;
+  if (t.dataset.add) {
+    const id = t.dataset.add, sel = t.closest(".card").querySelector("select"), s = sel ? +sel.value : 0;
+    const l = cart.find(x => x.id === id && x.s === s);
+    l ? l.q++ : cart.push({id, s, q: 1});
+    renderCart(); toast(PRODUCTS.find(p => p.id === id).name + " ajouté au panier");
+  } else if (t.dataset.cat) { cat = t.dataset.cat; renderShop(); }
+  else if (t.dataset.go) { cat = t.dataset.go; renderShop(); if (t.tagName === "BUTTON") document.getElementById("boutique").scrollIntoView({behavior:"smooth"}); }
+  else if (t.dataset.inc) { cart[+t.dataset.inc].q++; renderCart(); }
+  else if (t.dataset.dec) { const i = +t.dataset.dec; cart[i].q--; if (cart[i].q <= 0) cart.splice(i, 1); renderCart(); }
+});
+$("#q").addEventListener("input", e => { query = e.target.value; renderShop(); });
+$("#openCart").addEventListener("click", () => openCart(true));
+$("#closeCart").addEventListener("click", () => openCart(false));
+$("#veil").addEventListener("click", () => openCart(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape") openCart(false); });
+
+$("#send").addEventListener("click", () => {
+  const name = $("#cName").value.trim(), phone = $("#cPhone").value.trim();
+  if (!cart.length) { $("#err").textContent = "Votre panier est vide."; return; }
+  if (!name || !phone) { $("#err").textContent = "Indiquez votre nom et votre numéro pour que nous puissions vous répondre."; (!name ? $("#cName") : $("#cPhone")).focus(); return; }
+  $("#err").textContent = "";
+  const rows = cart.map(l => { const p = PRODUCTS.find(x => x.id === l.id), s = p.sizes[l.s] || p.sizes[0]; return `• ${l.q} × ${p.name} (${s[0]}) = ${money(s[1] * l.q)}`; });
+  const msg = [`Bonjour ${SHOP.name}, je souhaite commander :`, ...rows, `Total : ${$("#total").textContent}`, "", `Nom : ${name}`, `Téléphone : ${phone}`,
+    $("#cCity").value.trim() ? `Livraison : ${$("#cCity").value.trim()}` : "", $("#cNote").value.trim() ? `Message : ${$("#cNote").value.trim()}` : ""].filter(Boolean).join("\n");
+  const url = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`;
+  const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+});
+
+if (REVIEWS.length) { $("#avis").hidden = false; $("#reviews").innerHTML = REVIEWS.map(r => `<div class="rev"><p>${esc(r.text)}</p><b>${esc(r.who)}</b></div>`).join(""); }
+$("#catTiles").innerHTML = CATS.filter(c => c !== "Tout").map(c => {
+  const items = PRODUCTS.filter(p => p.cat === c);
+  return `<button class="cat" data-go="${esc(c)}" style="background:${CAT_COLORS[c] || "#EEE"}"><span><b>${esc(c)}</b><small>${items.length} produit${items.length > 1 ? "s" : ""}</small></span>${jar(items[0])}</button>`;
+}).join("");
+$("#gal").innerHTML = LOOKBOOK.map(l => `<article class="look"><div class="img" style="--g:${l.bg};--sauce:${l.sauce};--dust:${l.dust}">${l.img ? `<img src="${esc(l.img)}" alt="${esc(l.title)} dans un plat" loading="lazy">` : `<div class="bowl" aria-hidden="true"></div>`}</div>
+  <div class="txt"><h3>${esc(l.title)}</h3><div class="tag">${esc(l.tag)}</div><p>${esc(l.text)}</p><ul>${l.good.map(g => `<li>${esc(g)}</li>`).join("")}</ul></div></article>`).join("");
+let dish = DISHES[0];
+const drawDishes = () => $("#dishes").innerHTML = DISHES.map(d => `<button type="button" class="pill" data-dish="${esc(d)}" aria-pressed="${d === dish}">${esc(d)}</button>`).join("");
+drawDishes();
+$("#dishes").addEventListener("click", e => { const b = e.target.closest("[data-dish]"); if (b) { dish = b.dataset.dish; drawDishes(); } });
+$("#adviceForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#aName").value.trim(), phone = $("#aPhone").value.trim();
+  if (!name || !phone) { $("#aErr").textContent = "Indiquez votre nom et votre WhatsApp pour recevoir la suggestion."; (!name ? $("#aName") : $("#aPhone")).focus(); return; }
+  $("#aErr").textContent = "";
+  const msg = [`Bonjour ${SHOP.name}, j'aimerais un conseil d'épices.`, `Je prépare : ${dish}`, `Goût : ${$("#aTaste").value}`,
+    $("#aPeople").value.trim() ? `Pour : ${$("#aPeople").value.trim()} personnes` : "", $("#aMsg").value.trim() ? `Détails : ${$("#aMsg").value.trim()}` : "",
+    `Nom : ${name}`, `WhatsApp : ${phone}`].filter(Boolean).join("\n");
+  const a = document.createElement("a"); a.href = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+});
+$("#credits").innerHTML = "Photos d'illustration issues de Wikimedia Commons, utilisées sous leurs licences libres : " + CREDITS.map(c => `<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[3])}" rel="noopener" style="color:#C9D6CC">${esc(c[0])}</a> © ${esc(c[1])} (${esc(c[2])})`).join(" · ") + ".";
+$("#faqList").innerHTML = FAQ.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
+$("#bestRow").innerHTML = PRODUCTS.filter(p => p.badge === "best").slice(0, 4).map(card).join("");
+$("#fWa").textContent = "WhatsApp : " + (SHOP.whatsapp ? "+" + SHOP.whatsapp : "numéro à ajouter");
+$("#fCity").textContent = SHOP.city;
+$("#legal").textContent = "© " + new Date().getFullYear() + " " + SHOP.name + " · Tous droits réservés";
+renderShop(); renderCart();
+}
+</script>
+</body>
+</html>
