@@ -43,13 +43,23 @@ async function stateAt(db,shop,month){ // état au 1er du mois
   for(const e of await evs(db,shop,sn?mStart(mAdd(sn.month,1)):0,mStart(month)))apply(st,e);
   if(Date.now()>mStart(month)+DAY)await db.prepare('INSERT OR REPLACE INTO snaps VALUES(?,?,?)').bind(prev,shop,JSON.stringify(st)).run();
   return st}
-async function report(db,shop,month){
-  const st=await stateAt(db,shop,month),rows={};
+async function report(db,shop,a,b){ // mouvements de a (inclus) à b (exclu)
+  const m=monthOf(a),st=await stateAt(db,shop,m),rows={};
+  if(a>mStart(m))for(const e of await evs(db,shop,mStart(m),a))apply(st,e);
   const row=id=>rows[id]??={start:st[id]?.q||0,in:0,sold:0,lost:0,gap:0,ca:0,counted:0,count:null};
   for(const id in st)row(id);
-  for(const e of await evs(db,shop,mStart(month),mStart(mAdd(month,1))))apply(st,e,row(e.sku_id));
+  for(const e of await evs(db,shop,a,b))apply(st,e,row(e.sku_id));
   for(const id in rows){rows[id].end=st[id].q;rows[id].known=st[id].known}
   return rows}
+function periode(per,jour){
+  const d=/^20\d\d-\d\d-\d\d$/.test(jour||'')?Date.parse(jour+'T00:00:00Z'):NaN;if(!Number.isFinite(d))throw new Err(400,'Date incorrecte.');
+  if(per==='jour')return[d,d+DAY];if(per==='semaine'){const l=d-((new Date(d).getUTCDay()+6)%7)*DAY;return[l,l+7*DAY]}
+  if(per==='mois'){const m=monthOf(d);return[mStart(m),mStart(mAdd(m,1))]}throw new Err(400,'Période incorrecte.')}
+const setting=async(db,k)=>(await db.prepare('SELECT v FROM settings WHERE k=?').bind(k).first())?.v||'';
+async function rapport(db,s,b){
+  const now=Date.now(),[from,to]=periode(b.per,new Date(now).toISOString().slice(0,10)),rows=await report(db,s.shop_id,from,to),lignes=[];let jamais=0;
+  for(const p of await catalog(db,true))for(const k of p.skus){const r=rows[k.id],on=p.active&&k.active;if(on&&!r?.known)jamais++;if(!r||!(r.in||r.sold||r.lost||r.gap||(r.known&&(on||r.start||r.end))))continue;lignes.push({nom:p.name||'Produit à nommer',format:k.label,prix:k.price,...r})}
+  return{per:b.per,from,to,now,shop:s.shop,par:s.name,wa:await setting(db,'wa'),jamais,lignes}}
 const dropSnaps=(db,shop,ts)=>db.prepare('DELETE FROM snaps WHERE shop_id=? AND month>=?').bind(shop,monthOf(ts));
 
 async function sellerOf(req,db){
@@ -111,12 +121,12 @@ async function patron(req,db,act,b,url,ip){
   const shops=(await db.prepare('SELECT id,name FROM shops ORDER BY pos').all()).results,month=monthOf(Date.now());
   const shopOk=id=>{if(!shops.some(s=>s.id===id))throw new Err(400,'Boutique inconnue.');return id};
   if(act==='donnees'){
-    const stock={};for(const s of shops)stock[s.id]=await report(db,s.id,month);
+    const stock={};for(const s of shops)stock[s.id]=await report(db,s.id,...periode('mois',month+'-01'));
     const d0=Math.floor(Date.now()/DAY)*DAY;
     const [sel,jours]=await db.batch([db.prepare('SELECT id,name,shop_id,voice,active,last_seen FROM sellers ORDER BY active DESC,name'),
       db.prepare(`SELECT shop_id,ts/${DAY} j,SUM(qty*price) ca,SUM(qty) q FROM events WHERE type='sale' AND void=0 AND ts>=? GROUP BY shop_id,j`).bind(d0-13*DAY)]);
-    return json({shops,sellers:sel.results,products:await catalog(db,true),stock,jours:jours.results,aujourdhui:d0/DAY,mois:month})}
-  if(act==='inventaire'){const m=url.searchParams.get('mois')||month,s=shopOk(url.searchParams.get('shop'));if(!/^20\d\d-(0[1-9]|1[0-2])$/.test(m))throw new Err(400,'Mois incorrect.');return json({mois:m,shop:s,rows:await report(db,s,m)})}
+    return json({shops,sellers:sel.results,products:await catalog(db,true),stock,jours:jours.results,wa:await setting(db,'wa'),aujourdhui:d0/DAY,mois:month})}
+  if(act==='inventaire'){const s=shopOk(url.searchParams.get('shop')),[from,to]=periode(url.searchParams.get('per'),url.searchParams.get('jour'));return json({from,to,rows:await report(db,s,from,to)})}
   if(act==='journal'){const j=Date.parse((url.searchParams.get('jour')||'')+'T00:00:00Z');if(!Number.isFinite(j))throw new Err(400,'Jour incorrect.');
     return json({events:(await db.prepare('SELECT id,ts,type,shop_id,seller_id,sku_id,qty,price,reason,void FROM events WHERE ts>=? AND ts<? ORDER BY ts DESC,n DESC LIMIT 1000').bind(j,j+DAY).all()).results})}
   if(req.method!=='POST')throw new Err(404,'Introuvable');
@@ -124,6 +134,7 @@ async function patron(req,db,act,b,url,ip){
     await db.batch([db.prepare('UPDATE events SET void=?,void_by=? WHERE id=?').bind(b.retablir?0:1,'patron',b.id),dropSnaps(db,e.shop_id,e.ts)]);return json({ok:1})}
   if(act==='corriger'){if(int(b.qty,0,99999)===null||!okId(b.sku)||!await db.prepare('SELECT 1 x FROM skus WHERE id=?').bind(b.sku).first())throw new Err(400,'Quantité incorrecte.');
     const t=Date.now();await run("INSERT INTO events(id,ts,got,type,shop_id,seller_id,sku_id,qty) VALUES(?,?,?,'count',?,'patron',?,?)",crypto.randomUUID(),t,t,shopOk(b.shop),b.sku,b.qty);return json({ok:1})}
+  if(act==='whatsapp'){let n=String(b.wa||'').replace(/\D/g,'').replace(/^00/,'');if(n.length===8)n='228'+n;if(n&&(n.length<10||n.length>15))throw new Err(400,'Numéro incorrect.');await run('INSERT OR REPLACE INTO settings VALUES(?,?)','wa',n);return json({wa:n})}
   if(act==='boutique'){const n=txt(b.name,40);if(!n)throw new Err(400,'Donnez un nom.');await run('UPDATE shops SET name=? WHERE id=?',n,shopOk(b.id));return json({ok:1})}
   if(act==='vendeuse'){const n=txt(b.name,40);if(!n)throw new Err(400,'Donnez un prénom.');shopOk(b.shop_id);const id=okId(b.id)?b.id:rand(8),on=b.active===false?0:1;
     await run('INSERT INTO sellers(id,name,shop_id,voice,active) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,shop_id=excluded.shop_id,voice=excluded.voice,active=excluded.active',id,n,b.shop_id,b.voice?1:0,on);
@@ -158,5 +169,6 @@ export async function onRequest({request:req,env}){
       if(!s){await fail(db,G);throw new Err(403,'Ce code ne marche pas.')}
       const t=rand(32);await db.prepare('INSERT INTO tokens VALUES(?,?,?)').bind(await sha(t),s.id,Date.now()).run();return json({token:t,seller:pub(s)})}
     if(req.method==='POST'&&p[0]==='sync')return json(await sync(db,await sellerOf(req,db),b));
+    if(req.method==='POST'&&p[0]==='rapport')return json(await rapport(db,await sellerOf(req,db),b));
     throw new Err(404,'Introuvable')
   }catch(e){if(e instanceof Err)return json({erreur:e.message},e.s);console.error(e);return json({erreur:'Problème du serveur. Réessayez.'},500)}}

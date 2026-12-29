@@ -22,3 +22,4 @@ Application très simple pour les vendeuses (photos, voix, marche sans internet)
 - `stock/` : écrans ; `functions/stock/api/` : serveur ; `wrangler.toml` : base de données Cloudflare D1 ; `outils-stock/` : création de la base.
 - Les produits et prix de l'application se modifient dans l'espace patron (onglet Produits), pas dans `index.html`.
 - Aucun mot de passe n'est gardé dans ce dépôt. Les ventes et le stock sont dans la base Cloudflare, jamais sur GitHub.
+- `stock/rapport.js` : rapport PDF du jour, de la semaine ou du mois, envoyé par WhatsApp depuis le téléphone de la vendeuse.

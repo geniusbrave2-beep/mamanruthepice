@@ -1,5 +1,5 @@
 // L'application s'ouvre même sans internet.
-const V='app-1',SHELL=['/stock/','/stock/app.js','/stock/lib.js','/stock/base.css','/stock/app.css','/stock/icons.svg','/stock/rubik.woff2','/stock/manifest.json','/stock/icon-192.png'];
+const V='app-2',SHELL=['/stock/','/stock/app.js','/stock/lib.js','/stock/rapport.js','/stock/base.css','/stock/app.css','/stock/icons.svg','/stock/rubik.woff2','/stock/manifest.json','/stock/icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!=='media').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;

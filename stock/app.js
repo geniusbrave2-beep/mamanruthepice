@@ -1,3 +1,4 @@
+import{pdf,envoyer,totaux,TITRE}from'/stock/rapport.js';
 import{esc,ic,fr,F,pic,today,hour,shrink}from'/stock/lib.js';
 const $=s=>document.querySelector(s),app=$('#app'),over=$('#over'),uid=()=>crypto.randomUUID();
 const M={sale:{t:'Vente',i:'shopping-basket',go:'Vendu',say:'Vente. Touche le produit vendu.',done:'C’est vendu'},in:{t:'Arrivage',i:'truck',go:'Reçu',say:'Arrivage. Touche le produit reçu.',done:'C’est reçu'},loss:{t:'Perte',i:'trash-2',go:'Perdu',say:'Perte. Touche le produit abîmé ou perdu.',done:'C’est noté'},count:{t:'Compter',i:'clipboard-list',go:'C’est bon',say:'Compter. Touche un produit, puis compte ce qui reste.',done:'C’est compté'}};
@@ -62,15 +63,15 @@ function render(soft){
   if(!S.me)return whoScreen();
   const r=route(),key=r.scr+(r.m||'');app.dataset.m=r.m||'';over.dataset.m=r.m||'';
   if(!soft)over.innerHTML='';if(key!==cur){$('#undo')?.remove();filt='';query='';scrollTo(0,0)}
-  if(r.scr==='home'){wz=null;home(key!==cur)}else if(r.scr==='jour')day();else if(r.scr==='nouveau')wizard();else if(r.scr==='grid'){grid(r.m,key!==cur);if(r.p&&!soft){const p=prods().find(x=>x.id===r.p);if(p)(r.m==='count'?counter:sheet)(r.m,p)}}
+  if(r.scr==='home'){wz=null;home(key!==cur)}else if(r.scr==='jour')day();else if(r.scr==='rapport')rapport();else if(r.scr==='nouveau')wizard();else if(r.scr==='grid'){grid(r.m,key!==cur);if(r.p&&!soft){const p=prods().find(x=>x.id===r.p);if(p)(r.m==='count'?counter:sheet)(r.m,p)}}
   cur=key;const b=$('#bk');if(b)b.onclick=back}
 function home(){const u=me(),s=mine().filter(h=>h.type==='sale'&&!h.no),tot=s.reduce((a,h)=>a+h.qty*h.price,0);
   app.innerHTML=`${top(esc(u.name),esc(u.shop),0)}<button class="rb" id="vx" aria-label="${u.voice?'Couper':'Activer'} la voix" aria-pressed="${!!u.voice}">${ic(u.voice?'volume-2':'volume-x')}</button>${S.users.length>1?`<button class="rb" id="sw" aria-label="Changer de personne">${ic('users')}</button>`:''}</header>
   <main class="wrap" style="max-width:640px;padding-bottom:20px"><div class="tiles">${Object.entries(M).map(([k,m])=>`<button class="tile" data-m="${k}">${ic(m.i)}${m.t}</button>`).join('')}</div>
-  <button class="day" id="dy">${ic('coins')}<span>Aujourd’hui<b class="num">${F(tot)}</b></span>${ic('list')}</button><button id="sent"></button></main>`;
+  <button class="day" id="dy">${ic('coins')}<span>Aujourd’hui<b class="num">${F(tot)}</b></span>${ic('list')}</button><button class="day rp" id="rp">${ic('send')}<span><b>Envoyer le rapport</b></span></button><button id="sent"></button></main>`;
   $('#sent').style.width='100%';status();
   app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{say(M[b.dataset.m].say);go('#/'+b.dataset.m)});
-  $('#dy').onclick=()=>{say(`Aujourd’hui, tu as vendu pour ${tot} francs.`);go('#/jour')};
+  $('#rp').onclick=()=>{say('Envoyer le rapport. Choisis : le jour, la semaine, ou le mois.');go('#/rapport')};$('#dy').onclick=()=>{say(`Aujourd’hui, tu as vendu pour ${tot} francs.`);go('#/jour')};
   $('#vx').onclick=()=>{u.voice=!u.voice;save();u.voice?say('La voix est allumée.'):hush();home()};if($('#sw'))$('#sw').onclick=()=>{S.me=null;save();render()}}
 const priceOf=p=>p.skus.length>1?`${fr(p.skus[0].price)} – ${F(p.skus.at(-1).price)}`:F(p.skus[0]?.price||0);
 const counted=p=>{const d=new Set(hist.filter(h=>h.type==='count'&&!h.no&&h.who===S.me&&Date.now()-h.ts<864e5).map(h=>h.sku));return p.skus.every(k=>d.has(k.id))};
@@ -120,6 +121,18 @@ function bar(p,t,ids){$('#undo')?.remove();const d=document.createElement('div')
 function day(){const L=mine().sort((a,b)=>b.ts-a.ts);app.dataset.m='';
   app.innerHTML=`${top('Aujourd’hui',F(L.filter(h=>h.type==='sale'&&!h.no).reduce((a,h)=>a+h.qty*h.price,0)))}</header><main class="wrap" style="max-width:640px">${L.map(h=>{const{p,k}=find(h.sku);return`<div class="hist${h.no?' no':''}" data-m="${h.type}">${pic(p)}<div class="x">${esc(p?.name||'Nouveau')} ${esc(k?.label||'')}<small>${M[h.type].t} · ${hour(h.ts)}${h.type==='sale'?' · '+F(h.qty*h.price):''}</small></div><span class="n num">${fr(h.qty)}</span>${h.no?'':`<button class="del" data-u="${h.id}" aria-label="Annuler">${ic('undo-2')}</button>`}</div>`}).join('')||`<p style="text-align:center;padding:50px 20px;font-size:22px">Rien pour le moment.</p>`}</main>`;
   app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const h=hist.find(x=>x.id===b.dataset.u),{p,k}=find(h.sku);over.dataset.m='loss';dlg(`${head(p||{})}<p style="font-size:24px;font-weight:700;text-align:center;padding:8px 0 16px">Annuler ${M[h.type].t.toLowerCase()} : ${h.qty} ?</p><button class="go">${ic('undo-2')}Oui, annuler</button>`);$('#cl').onclick=()=>{over.innerHTML=''};over.onclick=null;$('#sp').onclick=()=>say('Tu veux annuler ?',1);say(`Tu veux annuler ? ${p?.name||''}, ${h.qty}.`);over.querySelector('.go').onclick=async()=>{await undo(h.id);say('C’est annulé.');over.innerHTML='';day()}});$('#bk').onclick=back}
+
+// ---------- Rapport à envoyer par WhatsApp ----------
+const PER=[['jour','Jour','1'],['semaine','Semaine','7'],['mois','Mois','31']];
+function rapport(){app.innerHTML=`${top('Rapport')}</header><main class="wrap" style="max-width:640px"><div class="per">${PER.map(p=>`<button data-per="${p[0]}"><i class="num" aria-hidden="true">${p[2]}</i>${p[1]}</button>`).join('')}</div><div id="rz" aria-live="polite"></div></main>`;$('#bk').onclick=back;
+  app.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>prepare(b.dataset.per))}
+async function prepare(per){const z=$('#rz');app.querySelectorAll('[data-per]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.per===per));z.innerHTML='<p class="wt">Attends un peu…</p>';say(PER.find(p=>p[0]===per)[1]+'. Attends un peu.');const tag=z.dataset.t=per+Date.now(),still=()=>$('#rz')?.dataset.t===tag;
+  const no=()=>{if(!still())return;z.innerHTML=`<p class="wt">${ic('cloud-off')}Il faut internet pour envoyer.</p><button class="go">Réessayer</button>`;z.querySelector('.go').onclick=()=>prepare(per);say('Il faut internet pour envoyer. Réessaie.')};
+  for(let i=0;i<40&&busy;i++)await new Promise(r=>setTimeout(r,250));await sync();if(waiting()||!online)return no();
+  let d;try{const r=await fetch('/stock/api/rapport',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+me().token},body:JSON.stringify({per})});if(!r.ok)throw 0;d=await r.json()}catch{return no()}
+  if(!still())return;const f=pdf(d),t=totaux(d);
+  z.innerHTML=`<div class="doc">${ic('file-text')}<span>${TITRE[per]}<b class="num">${F(t.ca)}</b></span></div><button class="go">${ic('send')}Envoyer</button><p class="wt" id="rm" hidden></p>`;say('Le document est prêt. Touche le bouton vert, puis touche WhatsApp.');
+  z.querySelector('.go').onclick=async()=>{hush();const r=await envoyer(d,f,d.wa),m=$('#rm');if(!m||r==='annule')return;m.hidden=false;m.textContent=r==='partage'?'Vérifie dans WhatsApp que le document est parti.':'Le document est téléchargé. Ajoute-le dans WhatsApp.';say(m.textContent)}}
 
 // ---------- Nouveau produit : photo, nom dit à la voix, prix ----------
 let rec=null;
