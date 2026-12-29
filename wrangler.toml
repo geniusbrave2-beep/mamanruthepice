@@ -1,0 +1,16 @@
+# Réglages Cloudflare Pages du site mamanruthepice.
+# Le site (index.html, img/) reste sans changement ; la base DB sert à l'application /stock.
+name = "mamanruthepice"
+pages_build_output_dir = "./"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mamanruth-stock"
+database_id = "3f171103-b59a-4eee-a730-502e9b302fa5"
+
+# Les essais (autres branches) utilisent une base séparée.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "mamanruth-stock-test"
+database_id = "09079214-b3cc-47c8-b860-31edfac50ef7"
