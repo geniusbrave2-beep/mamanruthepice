@@ -18,7 +18,7 @@ Remplacez-les par les vraies photos de la boutique en gardant le même nom de fi
 Application très simple pour les vendeuses (photos, voix, marche sans internet) et espace patron avec l'inventaire du mois.
 
 - Vendeuses : https://mamanruthepice.pages.dev/stock/
-- Patron : https://mamanruthepice.pages.dev/stock/patron
+- Administration : https://mamanruthepice.pages.dev/stock/patron (boutiques, inventaire, produits, vendeuses)
 - `stock/` : écrans ; `functions/stock/api/` : serveur ; `wrangler.toml` : base de données Cloudflare D1 ; `outils-stock/` : création de la base.
 - Les produits et prix de l'application se modifient dans l'espace patron (onglet Produits), pas dans `index.html`.
 - Aucun mot de passe n'est gardé dans ce dépôt. Les ventes et le stock sont dans la base Cloudflare, jamais sur GitHub.

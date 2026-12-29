@@ -1,5 +1,5 @@
 // L'application s'ouvre même sans internet.
-const V='app-3',SHELL=['/stock/','/stock/app.js','/stock/lib.js','/stock/rapport.js','/stock/base.css','/stock/app.css','/stock/icons.svg','/stock/rubik.woff2','/stock/manifest.json','/stock/icon-192.png'];
+const V='app-4',SHELL=['/stock/','/stock/app.js','/stock/lib.js','/stock/rapport.js','/stock/base.css','/stock/app.css','/stock/icons.svg','/stock/rubik.woff2','/stock/manifest.json','/stock/icon-192.png'];
 // Pendant une mise à jour, Cloudflare peut renvoyer la page de la boutique à la place d'un fichier : on la refuse.
 const bon=(u,r)=>r.status===200&&!r.redirected&&(u==='/stock/'||!(r.headers.get('content-type')||'').includes('text/html'));
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(async u=>{const r=await fetch(u,{cache:'no-cache'});if(!bon(u,r))throw Error(u);await c.put(u,r)}))).then(()=>self.skipWaiting())));

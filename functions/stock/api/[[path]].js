@@ -60,7 +60,15 @@ async function rapport(db,s,b){
   const now=Date.now(),[from,to]=periode(b.per,new Date(now).toISOString().slice(0,10)),rows=await report(db,s.shop_id,from,to),lignes=[];let jamais=0;
   for(const p of await catalog(db,true))for(const k of p.skus){const r=rows[k.id],on=p.active&&k.active;if(on&&!r?.known)jamais++;if(!r||!(r.in||r.sold||r.lost||r.gap||(r.known&&(on||r.start||r.end))))continue;lignes.push({nom:p.name||'Produit à nommer',format:k.label,prix:k.price,...r})}
   return{per:b.per,from,to,now,shop:s.shop,par:s.name,wa:await setting(db,'wa'),jamais,lignes}}
-const dropSnaps=(db,shop,ts)=>db.prepare('DELETE FROM snaps WHERE shop_id=? AND month>=?').bind(shop,monthOf(ts));
+// À chaque mouvement : on oublie les calculs gardés et on change le numéro de version de la boutique.
+const touch=(db,shop,ts)=>[db.prepare('DELETE FROM snaps WHERE shop_id=? AND month>=?').bind(shop,monthOf(ts)),
+  db.prepare("INSERT INTO settings VALUES(?,'1') ON CONFLICT(k) DO UPDATE SET v=CAST(v AS INTEGER)+1").bind('v:'+shop)];
+// Stock du moment d'une boutique, gardé en mémoire tant que rien ne bouge (peu de lectures).
+async function live(db,shop){
+  const v=await setting(db,'v:'+shop),c=await db.prepare("SELECT data FROM snaps WHERE shop_id=? AND month='live'").bind(shop).first();
+  if(c){const d=JSON.parse(c.data);if(d.v===v)return d.st}
+  const m=monthOf(Date.now()),st=await stateAt(db,shop,m);for(const e of await evs(db,shop,mStart(m),mStart(mAdd(m,1))))apply(st,e);
+  await db.prepare("INSERT OR REPLACE INTO snaps VALUES('live',?,?)").bind(shop,JSON.stringify({v,st})).run();return st}
 
 async function sellerOf(req,db){
   const t=/^Bearer ([a-f0-9]{64})$/.exec(req.headers.get('authorization')||'');if(!t)throw new Err(401,'Code demandé');
@@ -85,14 +93,15 @@ async function sync(db,s,b){
       if(!okId(e?.id)||!TYPES.includes(e.type)||!known.has(e.sku)||int(e.qty,e.type==='count'?0:1,99999)===null){refused.push(e?.id);continue}
       const ts=time(e.ts);min=Math.min(min,ts);
       q.push(db.prepare('INSERT OR IGNORE INTO events(id,ts,got,type,shop_id,seller_id,sku_id,qty,price,reason) VALUES(?,?,?,?,?,?,?,?,?,?)').bind(e.id,ts,now,e.type,s.shop_id,s.id,e.sku,e.qty,int(e.price,0,1e7)??0,REASONS.includes(e.reason)?e.reason:''));ok.push(e.id)}
-    if(q.length)await db.batch([...q,dropSnaps(db,s.shop_id,min)])}
+    if(q.length)await db.batch([...q,...touch(db,s.shop_id,min)])}
   for(const id of (Array.isArray(b.voids)?b.voids:[]).slice(0,100)){ // une vendeuse n'annule que ses propres saisies récentes
     if(!okId(id))continue;
     const e=await db.prepare('SELECT ts,shop_id FROM events WHERE id=? AND seller_id=? AND ts>?').bind(id,s.id,now-3*DAY).first();
-    if(e)await db.batch([db.prepare('UPDATE events SET void=1,void_by=? WHERE id=? AND void=0').bind(s.id,id),dropSnaps(db,e.shop_id,e.ts)]);
+    if(e)await db.batch([db.prepare('UPDATE events SET void=1,void_by=? WHERE id=? AND void=0').bind(s.id,id),...touch(db,e.shop_id,e.ts)]);
     ok.push('void:'+id)}
   await db.prepare('UPDATE sellers SET last_seen=? WHERE id=?').bind(now,s.id).run();
-  return{ok,refused,seller:pub(s),catalog:await catalog(db)}}
+  const st=await live(db,s.shop_id),stock={};for(const k in st)if(st[k].known)stock[k]=st[k].q;
+  return{ok,refused,seller:pub(s),catalog:await catalog(db),stock}}
 const pub=s=>({id:s.id,name:s.name,shop:s.shop,voice:!!s.voice});
 
 async function ownerOk(req,db){const m=/(?:^|;\s*)mr=([a-f0-9]{64})/.exec(req.headers.get('cookie')||'');if(!m)return false;return!!await db.prepare('SELECT 1 x FROM sessions WHERE hash=? AND exp>?').bind(await sha(m[1]),Date.now()).first()}
@@ -131,11 +140,17 @@ async function patron(req,db,act,b,url,ip){
     return json({events:(await db.prepare('SELECT id,ts,type,shop_id,seller_id,sku_id,qty,price,reason,void FROM events WHERE ts>=? AND ts<? ORDER BY ts DESC,n DESC LIMIT 1000').bind(j,j+DAY).all()).results})}
   if(req.method!=='POST')throw new Err(404,'Introuvable');
   if(act==='annuler'){const e=okId(b.id)&&await db.prepare('SELECT ts,shop_id FROM events WHERE id=?').bind(b.id).first();if(!e)throw new Err(404,'Introuvable');
-    await db.batch([db.prepare('UPDATE events SET void=?,void_by=? WHERE id=?').bind(b.retablir?0:1,'patron',b.id),dropSnaps(db,e.shop_id,e.ts)]);return json({ok:1})}
-  if(act==='corriger'){if(int(b.qty,0,99999)===null||!okId(b.sku)||!await db.prepare('SELECT 1 x FROM skus WHERE id=?').bind(b.sku).first())throw new Err(400,'Quantité incorrecte.');
-    const t=Date.now();await run("INSERT INTO events(id,ts,got,type,shop_id,seller_id,sku_id,qty) VALUES(?,?,?,'count',?,'patron',?,?)",crypto.randomUUID(),t,t,shopOk(b.shop),b.sku,b.qty);return json({ok:1})}
+    await db.batch([db.prepare('UPDATE events SET void=?,void_by=? WHERE id=?').bind(b.retablir?0:1,'patron',b.id),...touch(db,e.shop_id,e.ts)]);return json({ok:1})}
+  if(act==='stock'){ // le patron met à jour plusieurs articles d'une boutique en une fois
+    const shop=shopOk(b.shop),L=Array.isArray(b.items)?b.items:[],ty=b.type;if(!['in','count','loss'].includes(ty)||!okId(b.lot)||!L.length||L.length>300)throw new Err(400,'Rien à enregistrer.');
+    const pr=new Map((await db.prepare('SELECT id,price FROM skus').all()).results.map(x=>[x.id,x.price]));
+    if(L.some(x=>!pr.has(x?.sku)||int(x.qty,ty==='count'?0:1,99999)===null))throw new Err(400,'Vérifiez les quantités.');
+    const t=Date.now();await db.batch([...L.map((x,i)=>db.prepare("INSERT OR IGNORE INTO events(id,ts,got,type,shop_id,seller_id,sku_id,qty,price,reason) VALUES(?,?,?,?,?,'patron',?,?,?,?)").bind(b.lot+'-'+i,t,t,ty,shop,x.sku,x.qty,pr.get(x.sku),ty==='loss'?'perdu':'')),...touch(db,shop,t)]);return json({ok:L.length})}
   if(act==='whatsapp'){let n=String(b.wa||'').replace(/\D/g,'').replace(/^00/,'');if(n.length===8)n='228'+n;if(n&&(n.length<10||n.length>15))throw new Err(400,'Numéro incorrect.');await run('INSERT OR REPLACE INTO settings VALUES(?,?)','wa',n);return json({wa:n})}
-  if(act==='boutique'){const n=txt(b.name,40);if(!n)throw new Err(400,'Donnez un nom.');await run('UPDATE shops SET name=? WHERE id=?',n,shopOk(b.id));return json({ok:1})}
+  if(act==='boutique'){const n=txt(b.name,40);if(!n)throw new Err(400,'Donnez un nom.');
+    if(b.id){await run('UPDATE shops SET name=? WHERE id=?',n,shopOk(b.id));return json({id:b.id})}
+    if(shops.length>=20)throw new Err(400,'20 boutiques au maximum.');if(shops.some(s=>s.name.toLowerCase()===n.toLowerCase()))throw new Err(400,'Cette boutique existe déjà.');
+    const id=rand(6);await run('INSERT INTO shops VALUES(?,?,?)',id,n,shops.length+1);return json({id})}
   if(act==='vendeuse'){const n=txt(b.name,40);if(!n)throw new Err(400,'Donnez un prénom.');shopOk(b.shop_id);const id=okId(b.id)?b.id:rand(8),on=b.active===false?0:1;
     await run('INSERT INTO sellers(id,name,shop_id,voice,active) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,shop_id=excluded.shop_id,voice=excluded.voice,active=excluded.active',id,n,b.shop_id,b.voice?1:0,on);
     if(!on)await db.batch([db.prepare('DELETE FROM tokens WHERE seller_id=?').bind(id),db.prepare('UPDATE sellers SET code=NULL WHERE id=?').bind(id)]);return json({id})}

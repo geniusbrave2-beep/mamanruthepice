@@ -8,9 +8,11 @@ const WHY=[['abime','Abîmé','hammer'],['perime','Périmé','calendar-x'],['per
 const dbp=new Promise((ok,no)=>{const r=indexedDB.open('mr-stock',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('out',{keyPath:'id'});r.result.createObjectStore('hist',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const tx=async(st,mode,f)=>{const t=(await dbp).transaction(st,mode),r=f(t);return new Promise((ok,no)=>{t.oncomplete=()=>ok(r?.result);t.onerror=t.onabort=()=>no(t.error)})};
 const get=k=>tx(['kv'],'readonly',t=>t.objectStore('kv').get(k)),put=(k,v)=>tx(['kv'],'readwrite',t=>t.objectStore('kv').put(v,k)),all=s=>tx([s],'readonly',t=>t.objectStore(s).getAll());
-let S={users:[],me:null,cat:[]},out=[],hist=[],online=navigator.onLine;
+let S={users:[],me:null,cat:[],stock:{}},out=[],hist=[],online=navigator.onLine;
 const me=()=>S.users.find(u=>u.id===S.me),save=()=>put('s',S);
 const prods=()=>{const have=new Set(S.cat.map(p=>p.id));return[...S.cat,...out.filter(o=>o.k==='product'&&!have.has(o.id)).map(o=>o.local)]};
+// Stock connu du serveur + ce que ce téléphone n'a pas encore envoyé
+const reste=k=>{let q=S.stock?.[S.me]?.[k];const no=new Set(out.filter(o=>o.k==='void').map(o=>o.ev));for(const o of out)if(o.k==='event'&&o.sku===k&&o.who===S.me&&!no.has(o.id))q=o.type==='count'?o.qty:q===undefined?q:o.type==='in'?q+o.qty:q-o.qty;return q};
 const find=sku=>{for(const p of prods())for(const k of p.skus)if(k.id===sku)return{p,k};return{}};
 
 // ---------- Voix ----------
@@ -36,7 +38,7 @@ async function sync(){
       if(r.status===401){if(who===S.me)needCode=true;break}if(!r.ok)throw 0;
       const d=await r.json(),gone=new Set([...d.ok,...d.refused]);online=true;if(who===S.me)needCode=false;
       Object.assign(usr,{name:d.seller.name,shop:d.seller.shop});if(usr.srv!==d.seller.voice){usr.voice=usr.srv=d.seller.voice}
-      S.cat=d.catalog;await save();
+      S.cat=d.catalog;(S.stock??={})[usr.id]=d.stock||{};await save();
       const rm=out.filter(o=>gone.has(o.id));await tx(['out'],'readwrite',t=>{rm.forEach(o=>t.objectStore('out').delete(o.id))});out=out.filter(o=>!gone.has(o.id));
       if(!rm.length)break}}
     keepPhotos()}
@@ -59,7 +61,7 @@ const mine=()=>hist.filter(h=>h.who===S.me&&h.day===today());
 const top=(t,sub='',b=1)=>`<header class="top">${b?`<button class="rb" id="bk" aria-label="Retour">${ic('arrow-left')}</button>`:''}<h1>${t}${sub?`<small>${sub}</small>`:''}</h1>`;
 let cur='',filt='',query='',wz=null;
 function render(soft){
-  if(needCode&&!S.users.some(u=>u.id===S.me)||!S.users.length)return codeScreen();
+  if(needCode&&!S.users.some(u=>u.id===S.me)||!S.users.length)return S.users.length?codeScreen():welcome();
   if(!S.me)return whoScreen();
   const r=route(),key=r.scr+(r.m||'');app.dataset.m=r.m||'';over.dataset.m=r.m||'';
   if(!soft)over.innerHTML='';if(key!==cur){$('#undo')?.remove();filt='';query='';scrollTo(0,0)}
@@ -75,10 +77,11 @@ function home(){const u=me(),s=mine().filter(h=>h.type==='sale'&&!h.no),tot=s.re
   $('#vx').onclick=()=>{u.voice=!u.voice;save();u.voice?say('La voix est allumée.'):hush();home()};if($('#sw'))$('#sw').onclick=()=>{S.me=null;save();render()}}
 const priceOf=p=>p.skus.length>1?`${fr(p.skus[0].price)} – ${F(p.skus.at(-1).price)}`:F(p.skus[0]?.price||0);
 const counted=p=>{const d=new Set(hist.filter(h=>h.type==='count'&&!h.no&&h.who===S.me&&Date.now()-h.ts<864e5).map(h=>h.sku));return p.skus.every(k=>d.has(k.id))};
+const resteT=p=>{const q=p.skus.map(k=>reste(k.id));return q.every(x=>x===undefined)?'':`<span class="rs num${q.every(x=>x!==undefined&&x<=0)?' no':''}">${ic('package')}${q.map(x=>x===undefined?'?':fr(Math.max(0,x))).join(' / ')}</span>`};
 function grid(m,fresh){const P=prods(),cats=[...new Set(P.map(p=>p.cat||'Autres'))],n=m==='count'?P.filter(counted).length:0;
   const nq=query.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),L=P.filter(p=>(!filt||(p.cat||'Autres')===filt)&&(!nq||p.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(nq)));
   const addB=`<button class="p add" id="nw">${ic('camera')}Nouveau produit</button>`;
-  const cards=L.map(p=>{const d=m==='count'&&counted(p);return`<button class="p${d?' done':''}" data-p="${esc(p.id)}">${pic(p)}${d?`<span class="ok">${ic('check')}</span>`:''}<div class="t">${esc(p.name||'Nouveau')}<span class="num">${priceOf(p)}</span></div></button>`}).join('');
+  const cards=L.map(p=>{const d=m==='count'&&counted(p);return`<button class="p${d?' done':''}" data-p="${esc(p.id)}">${pic(p)}${d?`<span class="ok">${ic('check')}</span>`:''}<div class="t">${esc(p.name||'Nouveau')}<span class="num">${priceOf(p)}</span>${m==='count'?'':resteT(p)}</div></button>`}).join('');
   if(!fresh&&$('#g')){$('#g').innerHTML=(m==='in'?addB:'')+cards+(m==='in'?'':addB);bind();cb();return}
   app.innerHTML=`${top(M[m].t,m==='count'?`<span id="nb"></span>`:'')}<button class="rb" id="hp" aria-label="Écouter">${ic('volume-2')}</button><span class="rb" style="background:#fff;color:var(--m)">${ic(M[m].i)}</span></header><main class="wrap">${m==='count'?'<div class="bar"><i id="pb"></i></div>':''}
   ${me().voice?'':`<label class="find">${ic('search')}<span class="sr">Chercher un produit</span><input type="search" placeholder="Chercher"></label>`}
@@ -95,7 +98,7 @@ function sheet(m,p){const q=Object.fromEntries(p.skus.map(k=>[k.id,p.skus.length
   const list=()=>p.skus.map(k=>`${k.label?lab(k.label)+', ':''}${k.price} francs`).join('. ');
   const draw=()=>{if(ed){const k=p.skus.find(x=>x.id===ed);return pad(p,k.label,q[ed]||'',v=>{q[ed]=v||0;ed=null;draw()},()=>{ed=null;draw()})}
     const n=Object.values(q).reduce((a,b)=>a+b,0),t=p.skus.reduce((a,k)=>a+k.price*q[k.id],0);
-    dlg(`${head(p)}${p.skus.map(k=>`<div class="row${q[k.id]?' on':''}"><div class="l"><span>${esc(k.label||'1 pièce')}</span><b class="num">${F(k.price)}</b></div><div class="st"><button class="mi" data-k="${k.id}" data-d="-1" aria-label="Moins un">${ic('minus')}</button><button class="q num" data-e="${k.id}" aria-label="Quantité ${q[k.id]}, changer">${q[k.id]}</button><button class="pl" data-k="${k.id}" data-d="1" aria-label="Plus un">${ic('plus')}</button></div></div>`).join('')}
+    dlg(`${head(p)}${p.skus.map(k=>`<div class="row${q[k.id]?' on':''}"><div class="l"><span>${esc(k.label||'1 pièce')}${reste(k.id)===undefined?'':` <span class="rs num${reste(k.id)<=0?' no':''}">${ic('package')}${fr(Math.max(0,reste(k.id)))}</span>`}</span><b class="num">${F(k.price)}</b></div><div class="st"><button class="mi" data-k="${k.id}" data-d="-1" aria-label="Moins un">${ic('minus')}</button><button class="q num" data-e="${k.id}" aria-label="Quantité ${q[k.id]}, changer">${q[k.id]}</button><button class="pl" data-k="${k.id}" data-d="1" aria-label="Plus un">${ic('plus')}</button></div></div>`).join('')}
     ${m==='loss'?`<div class="why">${WHY.map(w=>`<button data-w="${w[0]}" aria-pressed="${why===w[0]}">${ic(w[2])}${w[1]}</button>`).join('')}</div>`:''}
     <button class="go" ${n?'':'disabled'}>${ic('check')}<span>${M[m].go}${m==='sale'&&n?` <span class="num">${F(t)}</span>`:''}</span></button>`);
     $('#sp').onclick=()=>sayP(p,list(),1);
@@ -150,14 +153,16 @@ async function record(w,b){if(rec)return rec.stop();hush();try{const s=await nav
   catch{rec=null;$('#mt').textContent='Le micro ne marche pas. Continue.';app.querySelector('.go').disabled=false;say('Le micro ne marche pas. Continue.')}}
 
 // ---------- Entrée avec le code du patron ----------
-function whoScreen(){app.dataset.m='';app.innerHTML=`<div class="login"><h1>Qui es-tu ?</h1><div>${S.users.map((u,i)=>`<button class="face" data-i="${u.id}"><i style="background:${['#1F3A2D','#B5341C','#1D4ED8','#8F5406','#7E1530'][i%5]}">${esc(u.name[0].toUpperCase())}</i>${esc(u.name)}</button>`).join('')}</div><button class="sent" id="nc">${ic('plus')}Autre personne</button></div>`;app.querySelectorAll('.face').forEach(b=>b.onclick=()=>{S.me=b.dataset.i;save();cur='';render();say('Bonjour '+me().name);sync()});$('#nc').onclick=()=>codeScreen()}
-function codeScreen(pre='',err=''){let v=pre;app.dataset.m='';over.innerHTML='';const draw=()=>{app.innerHTML=`<div class="login"><img class="logo" src="/stock/icon-192.png" alt=""><h1>Ton code</h1><div class="disp num" style="letter-spacing:.12em">${v.padEnd(6,'·')}</div>${err?`<p class="msg" role="alert">${esc(err)}</p>`:'<p>Le patron te donne 6 chiffres.</p>'}<div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}">${n}</button>`).join('')}<span></span><button data-n="0">0</button><button data-n="x" aria-label="Effacer">${ic('delete')}</button></div></div>`;app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>key(b.dataset.n))};
+function welcome(){app.dataset.m='';over.innerHTML='';app.innerHTML=`<div class="login"><img class="logo" src="/stock/icon-192.png" alt=""><h1>Épicerie Maman Ruth</h1><button class="door" id="dv">${ic('shopping-basket')}Vendeuse</button><a class="door ad" href="/stock/patron">${ic('key-round')}Administration</a></div>`;$('#dv').onclick=()=>codeScreen()}
+function whoScreen(){app.dataset.m='';app.innerHTML=`<div class="login"><h1>Qui es-tu ?</h1><div>${S.users.map((u,i)=>`<button class="face" data-i="${u.id}"><i style="background:${['#1F3A2D','#B5341C','#1D4ED8','#8F5406','#7E1530'][i%5]}">${esc(u.name[0].toUpperCase())}</i>${esc(u.name)}</button>`).join('')}</div><button class="sent" id="nc">${ic('plus')}Autre personne</button><a class="sent" href="/stock/patron">${ic('key-round')}Administration</a></div>`;app.querySelectorAll('.face').forEach(b=>b.onclick=()=>{S.me=b.dataset.i;save();cur='';render();say('Bonjour '+me().name);sync()});$('#nc').onclick=()=>codeScreen()}
+function codeScreen(pre='',err=''){let v=pre;app.dataset.m='';over.innerHTML='';const draw=()=>{app.innerHTML=`<div class="login"><button class="rb bkc" id="bc" aria-label="Retour">${ic('arrow-left')}</button><h1>Ton code</h1><div class="disp num" style="letter-spacing:.12em">${v.padEnd(6,'·')}</div>${err?`<p class="msg" role="alert">${esc(err)}</p>`:'<p>Le patron te donne 6 chiffres.</p>'}<div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}">${n}</button>`).join('')}<span></span><button data-n="0">0</button><button data-n="x" aria-label="Effacer">${ic('delete')}</button></div></div>`;$('#bc').onclick=()=>S.users.length?(needCode=false,S.me=null,render()):welcome();app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>key(b.dataset.n))};
   const key=n=>{err='';v=n==='x'?v.slice(0,-1):(v+n).slice(0,6);draw();if(v.length===6)send()};
   const send=async()=>{try{const r=await fetch('/stock/api/entrer',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:v})}),d=await r.json();if(!r.ok){err=d.erreur;v='';return draw()}
-      S.users=[...S.users.filter(u=>u.id!==d.seller.id),{...d.seller,token:d.token,srv:d.seller.voice}];S.me=d.seller.id;needCode=false;await save();history.replaceState(null,'','#/');cur='';render();say('Bonjour '+d.seller.name);sync()}catch{err='Il faut internet pour entrer la première fois.';v='';draw()}};
+      S.users=[...S.users.filter(u=>u.id!==d.seller.id),{...d.seller,token:d.token,srv:d.seller.voice}];S.me=d.seller.id;needCode=false;try{localStorage.removeItem('role')}catch{};await save();history.replaceState(null,'','#/');cur='';render();say('Bonjour '+d.seller.name);sync()}catch{err='Il faut internet pour entrer la première fois.';v='';draw()}};
   draw();if(v.length===6)send()}
 
 // ---------- Démarrage ----------
+try{if(localStorage.getItem('role')==='patron'&&!location.hash&&!new URLSearchParams(location.search).has('vente'))location.replace('/stock/patron')}catch{}
 S=await get('s')||S;out=await all('out');const lim=new Date(Date.now()-3*864e5).toISOString().slice(0,10);hist=await all('hist');const old=hist.filter(h=>h.day<lim);if(old.length){tx(['hist'],'readwrite',t=>{old.forEach(h=>t.objectStore('hist').delete(h.id))});hist=hist.filter(h=>h.day>=lim)}
 navigator.storage?.persist?.();
 const c=/^#c=(\d{6})$/.exec(location.hash);if(c){history.replaceState(null,'','#/');codeScreen(c[1])}else{render();sync()}
