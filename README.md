@@ -6,9 +6,9 @@ Site vitrine et boutique de l'Épicerie Maman Ruth (épices de cuisine), avec pa
 - Tout le site tient dans `index.html` ; les photos sont dans `img/`.
 
 ## Modifier les produits
-Ouvrez `index.html` et cherchez **RÉGLAGES DE LA BOUTIQUE** (numéro WhatsApp, ville) et **LISTE DES PRODUITS**
-(nom, catégorie, description, tailles et prix, photo). Enregistrez, puis envoyez la modification sur GitHub :
-Cloudflare met le site à jour tout seul en 1 à 2 minutes.
+Les produits, prix, photos et « épuisé » viennent de l'application Stock (https://mamanruth-stock.pages.dev/stock > Produits).
+Un changement là-bas apparaît sur le site à la visite suivante. Un produit caché dans Stock est caché ici aussi.
+Dans `index.html` : réglages (numéro WhatsApp, ville), petites descriptions (`DESC`) et liste de secours (`SECOURS`), montrée si Stock ne répond pas.
 
 ## Photos
 Les photos d'exemple viennent de Wikimedia Commons (licences libres, crédits dans le pied de page).

@@ -130,7 +130,7 @@ header .wrap{display:flex;align-items:center;gap:24px;height:76px}
         <a class="btn ghost" href="#conseil">Demander un conseil</a>
       </div>
       <div class="trust">
-        <div><b id="nProd">33</b>épices et mélanges</div>
+        <div><b id="nProd">71</b>produits en boutique</div>
         <div><b>Monde</b>livraison partout</div>
         <div><b>WhatsApp</b>commande en 2 min</div>
       </div>
@@ -156,12 +156,12 @@ header .wrap{display:flex;align-items:center;gap:24px;height:76px}
 </section>
 
 <style>
-.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px}
 .cat{display:grid;gap:12px;border:0;padding:0;background:none;cursor:pointer;text-align:center;color:var(--ink)}
 .cat .ci{aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--sand);outline:1px solid var(--line);outline-offset:5px;transition:outline-color .2s}
 .cat img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .cat:hover img{transform:scale(1.06)}.cat:hover .ci{outline-color:var(--gold)}
-.cat b{font:600 19px/1.15 var(--serif)}
+.cat b{font:600 18px/1.15 var(--serif)}.cat .ph{width:100%;height:100%;display:block}
 .cat small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 @media(max-width:900px){.cats{display:flex;overflow-x:auto;scrollbar-width:none;gap:18px;margin-inline:calc(var(--gut)*-1);padding:6px var(--gut)}.cats::-webkit-scrollbar{display:none}.cat{flex:0 0 108px}.cat b{font-size:16px}}
 </style>
@@ -178,7 +178,7 @@ header .wrap{display:flex;align-items:center;gap:24px;height:76px}
 .card .pic{position:relative;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;background:var(--sand)}
 .card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .card:hover .pic img{transform:scale(1.04)}
-.ph{width:100%;height:100%;display:grid;place-items:center;font:600 64px/1 var(--serif);color:rgba(255,255,255,.92)}
+.ph{width:100%;height:100%;display:block}.card.fini .pic>:not(.tagb){opacity:.55}
 .tagb{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.94);color:var(--ink);font-size:11px;font-weight:600;letter-spacing:.04em;padding:6px 10px;border-radius:999px}
 .tagb.new{background:var(--ink);color:#fff}
 .card .meta{display:grid;gap:6px;flex:1;align-content:start}
@@ -186,12 +186,12 @@ header .wrap{display:flex;align-items:center;gap:24px;height:76px}
 .card h3{font:600 20px/1.15 var(--serif)}
 .card p{font-size:13px;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .buy{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
-.price{font-weight:600;font-size:16px}
+.buy:has(select){flex-direction:column;align-items:stretch;gap:8px}.price{font-weight:600;font-size:16px}
 .price small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
 .buy select{appearance:none;-webkit-appearance:none;min-height:44px;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231C1917' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;padding:0 36px 0 14px;font-size:14px;cursor:pointer}
 .add{min-height:44px;border-radius:999px;border:1px solid var(--ink);background:transparent;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,color .2s}
 .add:hover{background:var(--ink);color:#fff}
-.add svg{width:16px;height:16px}
+.add svg{width:16px;height:16px;flex:none}@media(max-width:370px){.add svg{display:none}.add{font-size:13px}}
 @media(max-width:1180px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.card h3{font-size:19px}.card p{font-size:13px}.price{font-size:15px}}
 </style>
@@ -209,7 +209,7 @@ header .wrap{display:flex;align-items:center;gap:24px;height:76px}
 .search input{border:0;background:transparent;outline:none;font-size:16px;width:100%}
 .search svg{width:18px;height:18px;color:var(--muted);flex:none}
 .empty{grid-column:1/-1;padding:56px 20px;text-align:center;color:var(--muted)}
-@media(max-width:720px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}.tools{top:76px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}.search{width:100%;order:-1}}
+@media(max-width:1180px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:1 1 0}}@media(max-width:720px){.chips{flex:1 0 auto;max-width:100vw;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}.tools{top:76px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}.search{width:100%;order:-1}}
 </style>
 <section class="sec shop" id="boutique" style="margin-top:var(--sec)">
   <div class="wrap">
@@ -219,7 +219,6 @@ header .wrap{display:flex;align-items:center;gap:24px;height:76px}
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Chercher une épice…" aria-label="Chercher une épice"></label>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="note" style="margin-top:40px;text-align:center">Prix d'exemple, à remplacer par les vrais prix.</p>
   </div>
 </section>
 
@@ -331,7 +330,6 @@ header .wrap{display:flex;align-items:center;gap:24px;height:76px}
       <h2 class="h2" style="margin:14px 0 20px">Une affaire de famille, une affaire de goût</h2>
       <p class="lead" id="storyText">Chez Maman Ruth, chaque épice est choisie comme pour sa propre cuisine, pour que vos sauces, grillades et ragoûts aient le goût de la maison, où que vous soyez dans le monde.</p>
       <blockquote>« Une bonne sauce commence toujours par de bonnes épices. »</blockquote>
-      <p class="note" style="margin-top:20px">Texte d'exemple, à remplacer par la vraie histoire de Maman Ruth.</p>
     </div>
   </div>
 </section>
@@ -469,44 +467,146 @@ const SHOP = {
   currency: "FCFA"
 };
 
-/* LISTE DES PRODUITS — ajoutez, retirez ou changez les lignes.
-   sizes : [taille, prix]   badge : "best" (meilleure vente), "new" (nouveau) ou ""
-   color : couleur de l'épice dans le bocal   image : lien d'une photo (facultatif) */
-const PRODUCTS = [
-  {id:"curcuma",    name:"Curcuma en poudre",      cat:"Épices pures",      color:"#E3A21A", badge:"best", desc:"Doux et parfumé, il colore riz et sauces.", image:"img/curcuma.jpg", sizes:[["100 g",800],["250 g",1800]]},
-  {id:"gingembre",  name:"Gingembre en poudre",    cat:"Épices pures",      color:"#C9A465", badge:"best", desc:"Chaud et piquant, pour sauces, jus et marinades.", image:"img/gingembre.jpg", sizes:[["100 g",800],["250 g",1800]]},
-  {id:"piment",     name:"Piment rouge en poudre", cat:"Piments & poivres", color:"#B5341C", badge:"best", desc:"Bien fort, pour relever tous les plats.", image:"img/piment.jpg", sizes:[["100 g",700],["250 g",1600]]},
-  {id:"ail",        name:"Ail en poudre",          cat:"Épices pures",      color:"#E4D6B5", badge:"best", desc:"Tout le goût de l'ail, sans éplucher.", image:"img/ail.jpg", sizes:[["100 g",900],["250 g",2000]]},
-  {id:"poivre",     name:"Poivre noir moulu",      cat:"Piments & poivres", color:"#3A2E26", badge:"",     desc:"Le classique de toutes les cuisines.", image:"img/poivre.jpg", sizes:[["100 g",1200],["250 g",2700]]},
-  {id:"poivreb",    name:"Poivre blanc",           cat:"Piments & poivres", color:"#D8CBB2", badge:"",     desc:"Plus doux, idéal pour les sauces claires.", image:"img/poivreb.jpg", sizes:[["100 g",1300]]},
-  {id:"pimentsec",  name:"Piment sec entier",      cat:"Piments & poivres", color:"#9E2A16", badge:"",     desc:"À écraser ou à laisser infuser dans la sauce.", image:"img/pimentsec.jpg", sizes:[["100 g",600],["250 g",1400]]},
-  {id:"cumin",      name:"Cumin",                  cat:"Épices pures",      color:"#9C7A44", badge:"",     desc:"Terreux et chaud, pour viandes et légumes.", image:"img/cumin.jpg", sizes:[["100 g",1000]]},
-  {id:"cannelle",   name:"Cannelle",               cat:"Épices pures",      color:"#7A4A26", badge:"",     desc:"Pour bouillies, gâteaux et boissons.", image:"img/cannelle.jpg", sizes:[["100 g",1200]]},
-  {id:"girofle",    name:"Clou de girofle",        cat:"Épices pures",      color:"#4A2C1E", badge:"",     desc:"Intense, pour le riz, les viandes et le thé.", image:"img/girofle.jpg", sizes:[["50 g",900]]},
-  {id:"muscade",    name:"Noix de muscade",        cat:"Épices pures",      color:"#8B5A35", badge:"",     desc:"Entière, à râper au dernier moment.", image:"img/muscade.jpg", sizes:[["5 noix",1000]]},
-  {id:"anis",       name:"Anis étoilé",            cat:"Épices pures",      color:"#5B3624", badge:"new",  desc:"Parfum doux et anisé, pour sauces et boissons.", image:"img/anis.jpg", sizes:[["50 g",1000]]},
-  {id:"soumbala",   name:"Soumbala",               cat:"Saveurs d'Afrique", color:"#4F3A2A", badge:"best", desc:"Le goût profond des sauces de chez nous.", image:"img/soumbala.jpg", sizes:[["100 g",700],["250 g",1600]]},
-  {id:"akpi",       name:"Akpi (djansang)",        cat:"Saveurs d'Afrique", color:"#8A6D46", badge:"",     desc:"Graines grillées pour épaissir et parfumer.", image:"img/akpi.jpg", sizes:[["100 g",1500]]},
-  {id:"poivrepays", name:"Poivre de Guinée",       cat:"Saveurs d'Afrique", color:"#2E2620", badge:"new",  desc:"Graines de paradis, poivrées et citronnées.", image:"img/poivrepays.jpg", sizes:[["50 g",1000]]},
-  {id:"crevette",   name:"Crevettes séchées moulues", cat:"Saveurs d'Afrique", color:"#C77B4A", badge:"", desc:"Pour donner du goût aux sauces et légumes.", image:"img/crevette.jpg", sizes:[["100 g",1500]]},
-  {id:"thym",       name:"Thym séché",             cat:"Herbes & feuilles",            color:"#5E7A3A", badge:"",     desc:"Pour grillades, sauces tomate et ragoûts.", image:"img/thym.jpg", sizes:[["50 g",600]]},
-  {id:"laurier",    name:"Feuilles de laurier",    cat:"Herbes & feuilles",            color:"#7C8F4E", badge:"",     desc:"Une ou deux feuilles suffisent.", image:"img/laurier.jpg", sizes:[["30 g",500]]},
-  {id:"persil",     name:"Persil séché",           cat:"Herbes & feuilles",            color:"#4E7A34", badge:"",     desc:"Frais et vert, pour finir vos plats.", sizes:[["50 g",700]]},
-  {id:"basilic",    name:"Basilic africain (tchayo)", cat:"Herbes & feuilles",         color:"#3F6A2E", badge:"new",  desc:"Feuilles séchées très parfumées.", image:"img/basilic.jpg", sizes:[["50 g",700]]},
-  {id:"selim",      name:"Poivre de Selim (kili)", cat:"Saveurs d'Afrique", color:"#3B2A20", badge:"new",  desc:"Gousses fumées et musquées, pour sauces, bouillons et café Touba.", image:"img/selim.jpg", sizes:[["50 g",1000],["100 g",1800]]},
-  {id:"penja",      name:"Poivre de Penja",        cat:"Piments & poivres", color:"#2B2420", badge:"",     desc:"Le grand poivre du Cameroun, fin et parfumé.", image:"img/penja.jpg", sizes:[["50 g",2500]]},
-  {id:"fenugrec",   name:"Fenugrec en poudre",     cat:"Épices pures",      color:"#C79A45", badge:"",     desc:"Notes de noisette et de caramel pour sauces et ragoûts.", image:"img/fenugrec.jpg", sizes:[["100 g",1000]]},
-  {id:"moringa",    name:"Moringa en poudre",      cat:"Herbes & feuilles", color:"#6F8F2E", badge:"new",  desc:"Feuilles séchées moulues, à ajouter aux sauces et jus.", image:"img/moringa.jpg", sizes:[["100 g",1500]]},
-  {id:"bissap",     name:"Bissap (hibiscus séché)", cat:"Infusions & boissons", color:"#7E1530", badge:"best", desc:"Pour un jus de bissap bien rouge et rafraîchissant.", image:"img/bissap.jpg", sizes:[["100 g",700],["250 g",1500]]},
-  {id:"kinkeliba",  name:"Kinkeliba",              cat:"Infusions & boissons", color:"#6B5A2E", badge:"",  desc:"Les feuilles de la tisane du matin en Afrique de l'Ouest.", sizes:[["50 g",800]]},
-  {id:"citronnelle",name:"Citronnelle séchée",     cat:"Infusions & boissons", color:"#9CA85A", badge:"",  desc:"Pour tisanes, thé et marinades citronnées.", image:"img/citronnelle.jpg", sizes:[["50 g",600]]},
-  {id:"baobab",     name:"Poudre de baobab (pain de singe)", cat:"Infusions & boissons", color:"#E8DCC0", badge:"", desc:"Pour le jus de bouye, acidulé et doux.", image:"img/baobab.jpg", sizes:[["100 g",1200]]},
-  {id:"poisson",    name:"Mélange poisson braisé", cat:"Mélanges maison",   color:"#C2652D", badge:"best", desc:"Notre mélange maison pour le poisson à la braise.", sizes:[["100 g",1200],["250 g",2700]]},
-  {id:"poulet",     name:"Mélange poulet braisé",  cat:"Mélanges maison",   color:"#B8562A", badge:"new",  desc:"Ail, gingembre, piment et herbes, prêt à frotter.", image:"img/poulet.jpg", sizes:[["100 g",1200],["250 g",2700]]},
-  {id:"sauce",      name:"Mélange sauce tomate",   cat:"Mélanges maison",   color:"#A8432A", badge:"",     desc:"Tout ce qu'il faut pour une bonne sauce rouge.", image:"img/sauce.jpg", sizes:[["100 g",1000]]},
-  {id:"curry",      name:"Curry maison",           cat:"Mélanges maison",   color:"#D08B1F", badge:"",     desc:"Doux et équilibré, pour riz et poulet.", sizes:[["100 g",1100]]},
-  {id:"coffret",    name:"Coffret découverte",     cat:"Mélanges maison",   color:"#E9A23B", badge:"new",  desc:"6 petits pots pour goûter nos best-sellers.", sizes:[["6 pots",6000]]}
+/* PRODUITS : ils viennent de l'application Stock (noms, prix, photos, épuisé). Pour changer un produit : Stock > Produits.
+   La liste ci-dessous est une copie de secours, montrée si l'application Stock ne répond pas. */
+const STOCK = "https://mamanruth-stock.pages.dev";
+const SECOURS = [
+  {"id":"c-afiti-en-graines","name":"Afiti en graines","cat":"Saveurs d'Afrique","photo":"","s":[["c-afiti-en-graines-n2500","",2500,1]]},
+  {"id":"ail","name":"Ail","cat":"Épices pures","photo":"/img/ail.jpg","s":[["ail-n2500","Petit",2500,1],["ail-n5000","Grand",5000,1]]},
+  {"id":"akpi","name":"Akpi","cat":"Saveurs d'Afrique","photo":"/img/akpi.jpg","s":[["akpi-n2000","",2000,1]]},
+  {"id":"c-amande","name":"Amande","cat":"Graines & noix","photo":"","s":[["c-amande-n4000","",4000,1]]},
+  {"id":"c-anis","name":"Anis","cat":"Épices pures","photo":"","s":[["c-anis-n1000","Petit",1000,1],["c-anis-n2000","Moyen",2000,1],["c-anis-n4000","Grand",4000,1],["c-anis-n8000","Très grand",8000,1]]},
+  {"id":"c-artemisia","name":"Artémisia","cat":"Herbes & feuilles","photo":"","s":[["c-artemisia-n2500","",2500,1]]},
+  {"id":"c-atakou","name":"Atakou","cat":"Saveurs d'Afrique","photo":"","s":[["c-atakou-n2500","Petit",2500,1],["c-atakou-n5000","Grand",5000,1]]},
+  {"id":"anis","name":"Badiane (anis étoilé)","cat":"Épices pures","photo":"/img/anis.jpg","s":[["anis-n1000","",1000,1]]},
+  {"id":"baobab","name":"Baobab","cat":"Infusions & boissons","photo":"/img/baobab.jpg","s":[["baobab-n2500","Petit",2500,1],["baobab-n5000","Grand",5000,1]]},
+  {"id":"c-bica","name":"Bica","cat":"Épicerie","photo":"","s":[["c-bica-n2500","",2500,1]]},
+  {"id":"c-bouillon-de-legumes","name":"Bouillon de légumes","cat":"Épicerie","photo":"","s":[["c-bouillon-de-legumes-n7000","",7000,1]]},
+  {"id":"c-boulgour","name":"Boulgour","cat":"Épicerie","photo":"","s":[["c-boulgour-n2000","",2000,1]]},
+  {"id":"c-cacao","name":"Cacao","cat":"Infusions & boissons","photo":"","s":[["c-cacao-n2500","Petit",2500,1],["c-cacao-n5000","Moyen",5000,1],["c-cacao-n10000","Grand",10000,1]]},
+  {"id":"cannelle","name":"Cannelle","cat":"Épices pures","photo":"/img/cannelle.jpg","s":[["cannelle-n2000","Petit",2000,1],["cannelle-n3500","Grand",3500,1]]},
+  {"id":"c-cardamome","name":"Cardamome","cat":"Épices pures","photo":"","s":[["c-cardamome-n4000","",4000,1]]},
+  {"id":"c-champignon-noir","name":"Champignon noir","cat":"Épicerie","photo":"","s":[["c-champignon-noir-n1500","",1500,1]]},
+  {"id":"c-chapelure","name":"Chapelure","cat":"Épicerie","photo":"","s":[["c-chapelure-n1000","Petit",1000,1],["c-chapelure-n2000","Grand",2000,1]]},
+  {"id":"c-chine-chine","name":"Chine chine","cat":"Épicerie","photo":"","s":[["c-chine-chine-n1000","Petit",1000,1],["c-chine-chine-n2000","Grand",2000,1]]},
+  {"id":"girofle","name":"Clou de girofle","cat":"Épices pures","photo":"/img/girofle.jpg","s":[["girofle-n2000","",2000,1]]},
+  {"id":"c-coriandre","name":"Coriandre","cat":"Épices pures","photo":"","s":[["c-coriandre-n1000","Petit",1000,1],["c-coriandre-n2000","Grand",2000,1]]},
+  {"id":"crevette","name":"Crevette","cat":"Saveurs d'Afrique","photo":"/img/crevette.jpg","s":[["crevette-n2500","",2500,1]]},
+  {"id":"cumin","name":"Cumin","cat":"Épices pures","photo":"/img/cumin.jpg","s":[["cumin-n1500","Petit",1500,1],["cumin-n2000","Grand",2000,1]]},
+  {"id":"curcuma","name":"Curcuma","cat":"Épices pures","photo":"/img/curcuma.jpg","s":[["curcuma-n1500","Petit",1500,1],["curcuma-n3000","Moyen",3000,1],["curcuma-n7000","Grand",7000,1]]},
+  {"id":"curry","name":"Curry","cat":"Mélanges maison","photo":"","s":[["curry-n1200","Petit",1200,1],["curry-n2000","Grand",2000,1]]},
+  {"id":"c-epice-boeuf","name":"Épice bœuf","cat":"Mélanges maison","photo":"","s":[["c-epice-boeuf-n2500","Petit",2500,1],["c-epice-boeuf-n3500","Moyen",3500,1],["c-epice-boeuf-n10000","Grand",10000,1]]},
+  {"id":"c-epice-brochette","name":"Épice brochette","cat":"Mélanges maison","photo":"","s":[["c-epice-brochette-n2500","Petit",2500,1],["c-epice-brochette-n5000","Moyen",5000,1],["c-epice-brochette-n10000","Grand",10000,1]]},
+  {"id":"poisson","name":"Épice poisson","cat":"Mélanges maison","photo":"","s":[["poisson-n2500","Petit",2500,1],["poisson-n10000","Grand",10000,1]]},
+  {"id":"poulet","name":"Épice poulet","cat":"Mélanges maison","photo":"/img/poulet.jpg","s":[["poulet-n2500","Petit",2500,1],["poulet-n3500","Moyen",3500,1],["poulet-n10000","Grand",10000,1]]},
+  {"id":"31e29eef-5e03-4cda-a8ae-32b9b8bebbad","name":"Fenouil","cat":"Épices pures","photo":"/api/media/d3146295f96f30afd90de68654156bc3","s":[["31e29eef-5e03-4cda-a8ae-32b9b8bebbad-n1000","",1000,1]]},
+  {"id":"fenugrec","name":"Fenugrec","cat":"Épices pures","photo":"/img/fenugrec.jpg","s":[["fenugrec-n1000","",1000,1]]},
+  {"id":"gingembre","name":"Gingembre","cat":"Épices pures","photo":"/img/gingembre.jpg","s":[["gingembre-n2000","Petit",2000,1],["gingembre-n4000","Moyen",4000,1],["gingembre-n7000","Grand",7000,1]]},
+  {"id":"c-ginseng","name":"Ginseng","cat":"Herbes & feuilles","photo":"","s":[["c-ginseng-n5000","",5000,1]]},
+  {"id":"c-graines-de-chia","name":"Graines de chia","cat":"Graines & noix","photo":"","s":[["c-graines-de-chia-n2500","Petit",2500,1],["c-graines-de-chia-n5000","Grand",5000,1]]},
+  {"id":"c-graines-de-courge","name":"Graines de courge","cat":"Graines & noix","photo":"","s":[["c-graines-de-courge-n2500","Petit",2500,1],["c-graines-de-courge-n5000","Grand",5000,1]]},
+  {"id":"c-graines-de-tournesol","name":"Graines de tournesol","cat":"Graines & noix","photo":"","s":[["c-graines-de-tournesol-n2500","Petit",2500,0],["c-graines-de-tournesol-n5000","Grand",5000,0]]},
+  {"id":"c-haricot-noir","name":"Haricot noir","cat":"Graines & noix","photo":"","s":[["c-haricot-noir-n1500","Petit",1500,1],["c-haricot-noir-n3000","Grand",3000,1]]},
+  {"id":"c-lin","name":"Lin","cat":"Graines & noix","photo":"","s":[["c-lin-n2000","",2000,1]]},
+  {"id":"c-maizena","name":"Maïzena","cat":"Épicerie","photo":"","s":[["c-maizena-n2000","Petit",2000,0],["c-maizena-n2200","Grand",2200,1]]},
+  {"id":"c-matcha","name":"Matcha","cat":"Infusions & boissons","photo":"","s":[["c-matcha-n15000","",15000,1]]},
+  {"id":"c-melange-d-epices","name":"Mélange d'épices","cat":"Mélanges maison","photo":"","s":[["c-melange-d-epices-n1200","Petit",1200,1],["c-melange-d-epices-n2500","Moyen",2500,1],["c-melange-d-epices-n5000","Grand",5000,1],["c-melange-d-epices-n10000","Très grand",10000,1]]},
+  {"id":"c-miel","name":"Miel","cat":"Épicerie","photo":"","s":[["c-miel-n2500","Petit",2500,1],["c-miel-n5000","Grand",5000,1]]},
+  {"id":"moringa","name":"Moringa","cat":"Herbes & feuilles","photo":"/img/moringa.jpg","s":[["moringa-n2500","Petit",2500,1],["moringa-n5000","Moyen",5000,0],["moringa-n10000","Grand",10000,1]]},
+  {"id":"c-nigelle","name":"Nigelle","cat":"Graines & noix","photo":"","s":[["c-nigelle-n2000","",2000,1]]},
+  {"id":"c-noisette","name":"Noisette","cat":"Graines & noix","photo":"","s":[["c-noisette-n3500","",3500,1]]},
+  {"id":"muscade","name":"Noix de muscade","cat":"Épices pures","photo":"/img/muscade.jpg","s":[["muscade-n2000","",2000,1]]},
+  {"id":"c-oignon","name":"Oignon","cat":"Épices pures","photo":"","s":[["c-oignon-n2500","Petit",2500,1],["c-oignon-n5000","Grand",5000,1]]},
+  {"id":"c-omilo","name":"Omilo","cat":"Saveurs d'Afrique","photo":"","s":[["c-omilo-n1000","Petit",1000,1],["c-omilo-n2000","Grand",2000,1]]},
+  {"id":"c-origan","name":"Origan","cat":"Herbes & feuilles","photo":"","s":[["c-origan-n2000","",2000,0]]},
+  {"id":"c-paprika","name":"Paprika","cat":"Piments & poivres","photo":"","s":[["c-paprika-n1200","Petit",1200,1],["c-paprika-n2500","Moyen",2500,1],["c-paprika-n5000","Grand",5000,1],["c-paprika-n10000","Très grand",10000,1]]},
+  {"id":"c-pebe","name":"Pébé","cat":"Saveurs d'Afrique","photo":"","s":[["c-pebe-n1000","Petit",1000,1],["c-pebe-n2000","Grand",2000,1]]},
+  {"id":"persil","name":"Persil","cat":"Herbes & feuilles","photo":"","s":[["persil-n1200","Petit",1200,1],["persil-n2000","Grand",2000,1]]},
+  {"id":"c-petit-cola","name":"Petit cola","cat":"Saveurs d'Afrique","photo":"","s":[["c-petit-cola-n2500","",2500,1]]},
+  {"id":"c-piment-de-table","name":"Piment de table","cat":"Piments & poivres","photo":"","s":[["c-piment-de-table-n2500","Petit",2500,1],["c-piment-de-table-n5000","Moyen",5000,1],["c-piment-de-table-n10000","Grand",10000,1]]},
+  {"id":"c-piment-simple","name":"Piment simple","cat":"Piments & poivres","photo":"","s":[["c-piment-simple-n1200","",1200,1]]},
+  {"id":"poivreb","name":"Poivre blanc","cat":"Piments & poivres","photo":"/img/poivreb.jpg","s":[["poivreb-n2500","Petit",2500,1],["poivreb-n5000","Moyen",5000,0],["poivreb-n15000","Grand",15000,1]]},
+  {"id":"c-poivre-noir-fufu","name":"Poivre noir Fufu","cat":"Piments & poivres","photo":"","s":[["c-poivre-noir-fufu-n2000","Petit",2000,1],["c-poivre-noir-fufu-n3500","Moyen",3500,1],["c-poivre-noir-fufu-n15000","Grand",15000,1]]},
+  {"id":"c-poivre-noir-senegal","name":"Poivre noir Sénégal","cat":"Piments & poivres","photo":"","s":[["c-poivre-noir-senegal-n1500","Petit",1500,1],["c-poivre-noir-senegal-n4000","Moyen",4000,0],["c-poivre-noir-senegal-n8000","Grand",8000,1]]},
+  {"id":"c-poivre-timut","name":"Poivre timut","cat":"Piments & poivres","photo":"","s":[["c-poivre-timut-n1000","Petit",1000,1],["c-poivre-timut-n2000","Grand",2000,1]]},
+  {"id":"c-poudre-mere","name":"Poudre mère","cat":"Mélanges maison","photo":"","s":[["c-poudre-mere-n2500","Petit",2500,1],["c-poudre-mere-n5000","Moyen",5000,1],["c-poudre-mere-n10000","Grand",10000,1]]},
+  {"id":"c-romarin","name":"Romarin","cat":"Herbes & feuilles","photo":"","s":[["c-romarin-n1000","",1000,1]]},
+  {"id":"c-rondel","name":"Rondel","cat":"Épicerie","photo":"","s":[["c-rondel-n2500","Petit",2500,1],["c-rondel-n5000","Grand",5000,0]]},
+  {"id":"c-safran","name":"Safran","cat":"Épices pures","photo":"","s":[["c-safran-n2500","",2500,1]]},
+  {"id":"c-sea-food","name":"Sea food","cat":"Mélanges maison","photo":"","s":[["c-sea-food-n2500","",2500,1]]},
+  {"id":"c-sel-rose","name":"Sel rose","cat":"Épicerie","photo":"","s":[["c-sel-rose-n2500","",2500,1]]},
+  {"id":"c-sene-feuilles","name":"Séné (feuilles)","cat":"Herbes & feuilles","photo":"","s":[["c-sene-feuilles-n2500","Petit",2500,1],["c-sene-feuilles-n5000","Grand",5000,1]]},
+  {"id":"c-sesame","name":"Sésame","cat":"Graines & noix","photo":"","s":[["c-sesame-n1000","Petit",1000,1],["c-sesame-n2000","Grand",2000,1]]},
+  {"id":"c-simbiosal","name":"Simbiosal","cat":"Épicerie","photo":"","s":[["c-simbiosal-n3000","",3000,1]]},
+  {"id":"c-slim-fat","name":"Slim fat","cat":"Infusions & boissons","photo":"","s":[["c-slim-fat-n15000","",15000,1]]},
+  {"id":"c-the-catherine","name":"Thé Catherine","cat":"Infusions & boissons","photo":"","s":[["c-the-catherine-n4000","",4000,1]]},
+  {"id":"thym","name":"Thym","cat":"Herbes & feuilles","photo":"/img/thym.jpg","s":[["thym-n1000","",1000,1]]},
+  {"id":"c-vanille","name":"Vanille","cat":"Épices pures","photo":"","s":[["c-vanille-n3500","",3500,1]]}
 ];
+/* PETITES DESCRIPTIONS (facultatif), par produit */
+const DESC = {
+  "c-afiti-en-graines": "Graines fermentées au goût profond, pour les sauces de chez nous.",
+  "ail": "Tout le goût de l'ail, sans éplucher.",
+  "akpi": "Graines pour épaissir et parfumer les sauces.",
+  "c-amande": "À croquer, ou pour gâteaux et pâtes.",
+  "c-anis": "Petites graines douces et parfumées, pour pains, sauces et thés.",
+  "anis": "Parfum doux et anisé, pour sauces et boissons.",
+  "c-artemisia": "Feuilles séchées au goût amer.",
+  "baobab": "Pour le jus de bouye, acidulé et doux.",
+  "c-bouillon-de-legumes": "Pour donner du goût aux soupes, au riz et aux sauces.",
+  "c-boulgour": "Blé concassé, vite cuit, à la place du riz.",
+  "c-cacao": "Pour boissons chaudes, gâteaux et desserts.",
+  "cannelle": "Pour bouillies, gâteaux et boissons.",
+  "c-cardamome": "Fraîche et parfumée, pour thé, café et riz.",
+  "c-champignon-noir": "À réhydrater, pour soupes et plats sautés.",
+  "c-chapelure": "Pour paner poulet, poisson et légumes.",
+  "girofle": "Intense, pour le riz, les viandes et le thé.",
+  "c-coriandre": "Douce et citronnée, pour marinades et sauces.",
+  "crevette": "Pour donner du goût aux sauces et légumes.",
+  "cumin": "Terreux et chaud, pour viandes et légumes.",
+  "curcuma": "Doux et parfumé, il colore riz et sauces.",
+  "curry": "Pour riz, poulet et légumes.",
+  "c-epice-boeuf": "Notre mélange pour les viandes de bœuf.",
+  "c-epice-brochette": "Notre mélange pour brochettes et grillades.",
+  "poisson": "Notre mélange pour le poisson.",
+  "poulet": "Notre mélange pour le poulet.",
+  "31e29eef-5e03-4cda-a8ae-32b9b8bebbad": "Graines au goût anisé, pour sauces et tisanes.",
+  "fenugrec": "Notes de noisette et de caramel pour sauces et ragoûts.",
+  "gingembre": "Chaud et piquant, pour sauces, jus et marinades.",
+  "c-ginseng": "Racine à préparer en infusion.",
+  "c-graines-de-chia": "À mélanger aux jus, yaourts et bouillies.",
+  "c-graines-de-courge": "À griller, ou à ajouter aux sauces et salades.",
+  "c-graines-de-tournesol": "À croquer, ou à parsemer sur pains et salades.",
+  "c-haricot-noir": "Tendre et savoureux, pour plats mijotés.",
+  "c-lin": "Graines à ajouter aux bouillies et aux pains.",
+  "c-maizena": "Pour épaissir sauces, crèmes et bouillies.",
+  "c-matcha": "Thé vert en poudre fine, à fouetter.",
+  "c-melange-d-epices": "Notre mélange maison pour la cuisine de tous les jours.",
+  "c-miel": "Pour boissons, tartines et marinades.",
+  "moringa": "Feuilles séchées, à ajouter aux sauces et jus.",
+  "c-nigelle": "Petites graines noires et poivrées, pour pains et légumes.",
+  "c-noisette": "À croquer, ou pour gâteaux et pâtes.",
+  "muscade": "À râper au dernier moment.",
+  "c-oignon": "Le goût de l'oignon, sans éplucher.",
+  "c-origan": "Pour sauces tomate, pizzas et grillades.",
+  "c-paprika": "Doux et rouge, pour colorer sauces et grillades.",
+  "persil": "Vert et doux, pour finir vos plats.",
+  "c-petit-cola": "La noix amère bien connue de chez nous.",
+  "c-piment-de-table": "À poser sur la table, pour relever chaque plat.",
+  "c-piment-simple": "Bien fort, pour relever tous les plats.",
+  "poivreb": "Plus doux, idéal pour les sauces claires.",
+  "c-poivre-noir-senegal": "Poivre noir, pour viandes et sauces.",
+  "c-poivre-noir-fufu": "Poivre noir, pour viandes et sauces.",
+  "c-poivre-timut": "Parfum d'agrumes, pour poissons et viandes blanches.",
+  "c-romarin": "Pour grillades, volailles et pommes de terre.",
+  "c-safran": "Pour colorer et parfumer le riz.",
+  "c-sea-food": "Notre mélange pour les fruits de mer.",
+  "c-sel-rose": "Pour la cuisine et la table.",
+  "c-sesame": "À griller, pour sauces, pains et gâteaux.",
+  "thym": "Pour grillades, sauces tomate et ragoûts.",
+  "c-vanille": "Pour gâteaux, crèmes et boissons.",
+  "c-the-catherine": "À préparer en infusion."
+};
 
 /* AVIS CLIENTS — ajoutez seulement de vrais avis. La section reste cachée tant que la liste est vide.
    ex. {text:"Très bon soumbala !", who:"Afi, Lomé"} */
@@ -516,7 +616,7 @@ const REVIEWS = [
 ];
 
 /* COULEURS DES CATÉGORIES */
-const CAT_COLORS = {"Épices pures":"#F6DDA8","Piments & poivres":"#F3C7B6","Saveurs d'Afrique":"#E6D3B8","Herbes & feuilles":"#CFE0C6","Mélanges maison":"#F5D3A6","Infusions & boissons":"#EBC4CF"};
+const CAT_COLORS = {"Épices pures":"#F6DDA8","Piments & poivres":"#F3C7B6","Saveurs d'Afrique":"#E6D3B8","Herbes & feuilles":"#CFE0C6","Mélanges maison":"#F5D3A6","Infusions & boissons":"#EBC4CF","Graines & noix":"#E9DDB8","Épicerie":"#D5DDE6"};
 
 /* CATALOGUE DES SAVEURS (pas de vente) — image : lien ou fichier de la photo */
 const LOOKBOOK = [
@@ -562,43 +662,52 @@ const wa = (num, text) => `https://wa.me/${num}` + (text ? `?text=${encodeURICom
 const fmt = n => "+" + n.replace(/^(\d{3})(\d{2})(\d{2})(\d{2})(\d{2})$/, "$1 $2 $3 $4 $5");
 const ICON_BAG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`;
 const ICON_CHECK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
-const CATS = ["Tout", ...new Set(PRODUCTS.map(p => p.cat))];
-let cat = "Tout", query = "", cart = [];
-try { cart = JSON.parse(localStorage.getItem("emr-cart") || "[]").filter(l => PRODUCTS.some(p => p.id === l.id)); } catch (e) { cart = []; }
+// Une liste venue de l'application Stock devient la boutique. s : [identifiant, format, prix, disponible]
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const photo = u => !u ? "" : u.startsWith("/img/") ? u.slice(1) : u.startsWith("/api/") ? STOCK + u : u;
+const lire = L => L.filter(p => p && p.id && p.name && Array.isArray(p.s) && p.s.length).map(p => ({id: p.id, name: p.name, cat: p.cat || "Autres", desc: DESC[p.id] || "", image: photo(p.photo), sizes: p.s, dispo: p.s.some(s => s[3])})).sort((a, b) => b.dispo - a.dispo || norm(a.name).localeCompare(norm(b.name)));
+let PRODUCTS = [], CATS = [], brut = "";
+function charger(L) { const s = JSON.stringify(L); if (s === brut) return false; const P = lire(L); if (!P.length) return false; brut = s; PRODUCTS = P; const ordre = Object.keys(CAT_COLORS); CATS = ["Tout", ...[...new Set(P.map(p => p.cat))].sort((a, b) => (ordre.indexOf(a) + 1 || 99) - (ordre.indexOf(b) + 1 || 99))]; return true; }
+let garde = null; try { garde = JSON.parse(localStorage.getItem("emr-produits")); } catch (e) {}
+if (!Array.isArray(garde) || !charger(garde)) charger(SECOURS);
+let cat = "Tout", query = "", cart = []; // panier : {k: identifiant du format, q: quantité}
+const trouver = k => { for (const p of PRODUCTS) for (const s of p.sizes) if (s[0] === k) return [p, s]; return null; };
+try { cart = JSON.parse(localStorage.getItem("emr-panier") || "[]").filter(l => trouver(l.k)); } catch (e) { cart = []; }
 
-const pic = p => p.image
-  ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async">`
-  : `<div class="ph" style="background:${esc(p.color)}" aria-hidden="true">${esc(p.name.charAt(0))}</div>`;
+// Sans photo : un sachet dessiné, avec sa couleur et ses initiales
+const teinte = n => [...n].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
+const sachet = n => { const h = teinte(n), m = n.split(/[\s'’()]+/).filter(x => x.length > 2), t = ((m[0] || n)[0] + (m.length > 1 ? m[m.length - 1][0] : (m[0] || "")[1] || "")).toUpperCase();
+  return `<svg class="ph" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="hsl(${h} 34% 91%)"/><path d="M37 30H83L88 98Q60 104 32 98Z" fill="hsl(${h} 34% 47%)"/><path d="M71 30H83L88 98Q80 100 73 101Z" fill="hsl(${h} 38% 38%)"/><path d="M36 22H84V33H36Z" fill="hsl(${h} 38% 32%)"/><rect x="42" y="47" width="36" height="36" rx="18" fill="#FBFAF7"/><text x="60" y="71.500" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="20" fill="hsl(${h} 45% 24%)">${esc(t)}</text></svg>`; };
+const pic = p => p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : sachet(p.name);
+const fmtS = s => s[1] ? esc(s[1]) + " · " : "";
 
-const card = p => `<article class="card">
-  <div class="pic">${p.badge ? `<span class="tagb ${p.badge === "new" ? "new" : ""}">${p.badge === "new" ? "Nouveau" : "Meilleure vente"}</span>` : ""}${pic(p)}</div>
-  <div class="meta"><span class="cat-l">${esc(p.cat)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p></div>
+const card = p => `<article class="card${p.dispo ? "" : " fini"}">
+  <div class="pic">${p.dispo ? "" : `<span class="tagb new">Épuisé</span>`}${pic(p)}</div>
+  <div class="meta"><span class="cat-l">${esc(p.cat)}</span><h3>${esc(p.name)}</h3>${p.desc ? `<p>${esc(p.desc)}</p>` : ""}</div>
   <div class="buy">${p.sizes.length > 1
-    ? `<select aria-label="Format pour ${esc(p.name)}">${p.sizes.map((s, i) => `<option value="${i}">${esc(s[0])} · ${money(s[1])}</option>`).join("")}</select>`
-    : `<span class="price">${money(p.sizes[0][1])}<small>${esc(p.sizes[0][0])}</small></span>`}</div>
-  <button class="add" data-add="${esc(p.id)}">${ICON_BAG}Ajouter au panier</button>
+    ? `<span class="price">${money(p.sizes.find(x => x[3] || !p.dispo)[2])}</span><select aria-label="Format pour ${esc(p.name)}">${p.sizes.map(s => `<option value="${esc(s[0])}" ${s[3] ? "" : "disabled"} ${s === p.sizes.find(x => x[3]) ? "selected" : ""}>${fmtS(s)}${money(s[2])}${s[3] ? "" : " · épuisé"}</option>`).join("")}</select>`
+    : `<span class="price">${money(p.sizes[0][2])}${p.sizes[0][1] ? `<small>${esc(p.sizes[0][1])}</small>` : ""}</span>`}</div>
+  ${p.dispo ? `<button class="add" data-add="${esc(p.id)}">${ICON_BAG}Ajouter au panier</button>` : `<a class="add" target="_blank" rel="noopener" href="${esc(wa(SHOP.whatsapp, `Bonjour ${SHOP.name}, pouvez-vous me prévenir quand « ${p.name} » sera disponible ?`))}">Me prévenir</a>`}
 </article>`;
 
 function renderShop() {
   $("#chips").innerHTML = CATS.map(c => `<button class="chip" aria-pressed="${c === cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
-  const q = query.trim().toLowerCase();
-  const rank = p => p.badge === "best" ? 0 : p.badge === "new" ? 1 : 2;
-  const list = PRODUCTS.filter(p => (cat === "Tout" || p.cat === cat) && (!q || (p.name + " " + p.desc + " " + p.cat).toLowerCase().includes(q))).sort((a, b) => cat === "Tout" ? rank(a) - rank(b) : 0);
+  const q = norm(query.trim());
+  const list = PRODUCTS.filter(p => (cat === "Tout" || p.cat === cat) && (!q || norm(p.name + " " + p.desc + " " + p.cat).includes(q)));
   $("#grid").innerHTML = list.length ? list.map(card).join("") : `<p class="empty">Aucune épice trouvée. Essayez un autre mot, ou demandez-nous conseil.</p>`;
   $("#shown").textContent = list.length + " produit" + (list.length > 1 ? "s" : "");
 }
 
-function save() { try { localStorage.setItem("emr-cart", JSON.stringify(cart)); } catch (e) {} }
-const sizeOf = l => { const p = PRODUCTS.find(x => x.id === l.id); return [p, p.sizes[l.s] || p.sizes[0]]; };
+function save() { try { localStorage.setItem("emr-panier", JSON.stringify(cart)); } catch (e) {} }
 
 function renderCart() {
   $("#count").textContent = cart.reduce((a, l) => a + l.q, 0);
   $("#lines").innerHTML = cart.length ? cart.map((l, i) => {
-    const [p, s] = sizeOf(l);
-    return `<div class="line"><div class="th">${pic(p)}</div><div><b>${esc(p.name)}</b><div class="note">${esc(s[0])} · ${money(s[1])}</div></div>
+    const [p, s] = trouver(l.k);
+    return `<div class="line"><div class="th">${pic(p)}</div><div><b>${esc(p.name)}</b><div class="note">${fmtS(s)}${money(s[2])}</div></div>
       <div class="qty"><button data-dec="${i}" aria-label="Retirer un ${esc(p.name)}">−</button><span>${l.q}</span><button data-inc="${i}" aria-label="Ajouter un ${esc(p.name)}">+</button></div></div>`;
   }).join("") : `<p class="cempty">Votre panier est vide.<br>Ajoutez vos épices préférées.</p>`;
-  $("#total").textContent = money(cart.reduce((a, l) => a + sizeOf(l)[1][1] * l.q, 0));
+  $("#total").textContent = money(cart.reduce((a, l) => a + trouver(l.k)[1][2] * l.q, 0));
   save();
 }
 
@@ -611,15 +720,16 @@ document.addEventListener("click", e => {
   const t = e.target.closest("[data-add],[data-cat],[data-go],[data-inc],[data-dec]");
   if (!t) return;
   if (t.dataset.add) {
-    const id = t.dataset.add, sel = t.closest(".card").querySelector("select"), s = sel ? +sel.value : 0;
-    const l = cart.find(x => x.id === id && x.s === s);
-    l ? l.q++ : cart.push({id, s, q: 1});
-    renderCart(); toast(PRODUCTS.find(p => p.id === id).name + " ajouté au panier");
+    const p = PRODUCTS.find(x => x.id === t.dataset.add), sel = t.closest(".card").querySelector("select"), k = sel ? sel.value : p.sizes[0][0];
+    const l = cart.find(x => x.k === k);
+    l ? l.q++ : cart.push({k, q: 1});
+    renderCart(); toast(p.name + " ajouté au panier");
   } else if (t.dataset.cat) { cat = t.dataset.cat; renderShop(); }
   else if (t.dataset.go) { cat = t.dataset.go; renderShop(); document.getElementById("boutique").scrollIntoView(); }
   else if (t.dataset.inc) { cart[+t.dataset.inc].q++; renderCart(); }
   else if (t.dataset.dec) { const i = +t.dataset.dec; cart[i].q--; if (cart[i].q <= 0) cart.splice(i, 1); renderCart(); }
 });
+document.addEventListener("change", e => { const s = e.target.closest(".card select"), x = s && trouver(s.value); if (x) s.previousElementSibling.textContent = money(x[1][2]); });
 $("#q").addEventListener("input", e => { query = e.target.value; renderShop(); });
 $("#openCart").addEventListener("click", () => openCart(true));
 $("#closeCart").addEventListener("click", () => openCart(false));
@@ -635,16 +745,16 @@ $("#send").addEventListener("click", () => {
   if (!cart.length) { $("#err").textContent = "Votre panier est vide."; return; }
   if (!name || !phone) { $("#err").textContent = "Indiquez votre nom et votre numéro pour que nous puissions vous répondre."; (!name ? $("#cName") : $("#cPhone")).focus(); return; }
   $("#err").textContent = "";
-  const rows = cart.map(l => { const [p, s] = sizeOf(l); return `• ${l.q} × ${p.name} (${s[0]}) = ${money(s[1] * l.q)}`; });
+  const rows = cart.map(l => { const [p, s] = trouver(l.k); return `• ${l.q} × ${p.name}${s[1] ? ` (${s[1]})` : ""} à ${money(s[2])} = ${money(s[2] * l.q)}`; });
   const msg = [`Bonjour ${SHOP.name}, je souhaite commander :`, ...rows, `Total : ${$("#total").textContent}`, "", `Nom : ${name}`, `Téléphone : ${phone}`,
     $("#cCity").value.trim() ? `Livraison : ${$("#cCity").value.trim()}` : "", $("#cNote").value.trim() ? `Message : ${$("#cNote").value.trim()}` : ""].filter(Boolean).join("\n");
   openLink(wa(SHOP.whatsapp, msg));
 });
 
 const withImg = c => PRODUCTS.find(p => p.cat === c && p.image) || PRODUCTS.find(p => p.cat === c);
-$("#catTiles").innerHTML = CATS.filter(c => c !== "Tout").map(c => {
+const renderCats = () => $("#catTiles").innerHTML = CATS.filter(c => c !== "Tout").map(c => {
   const n = PRODUCTS.filter(p => p.cat === c).length, p = withImg(c);
-  return `<button class="cat" data-go="${esc(c)}" aria-label="${esc(c)}, ${n} produits"><span class="ci">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ""}</span><span><b>${esc(c)}</b><small>${n} produit${n > 1 ? "s" : ""}</small></span></button>`;
+  return `<button class="cat" data-go="${esc(c)}" aria-label="${esc(c)}, ${n} produits"><span class="ci">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : sachet(p.name)}</span><span><b>${esc(c)}</b><small>${n} produit${n > 1 ? "s" : ""}</small></span></button>`;
 }).join("");
 
 $("#gal").innerHTML = LOOKBOOK.map((l, i) => `<article class="look">
@@ -676,8 +786,20 @@ $("#fCity").textContent = SHOP.city;
 $("#legal").textContent = "© " + new Date().getFullYear() + " " + SHOP.name + ". Tous droits réservés.";
 const hello = wa(SHOP.whatsapp, `Bonjour ${SHOP.name}, j'ai une question sur vos épices.`);
 $("#fab").href = hello; $("#fab").target = "_blank";
-renderShop(); renderCart();
-$("#nProd").textContent = PRODUCTS.length;
+const toutMontrer = () => { if (!CATS.includes(cat)) cat = "Tout"; renderCats(); renderShop(); renderCart(); $("#nProd").textContent = PRODUCTS.length; };
+toutMontrer();
+// La vraie liste du moment, lue dans l'application Stock
+async function actualiser() {
+  try {
+    const r = await fetch(STOCK + "/api/catalogue"); if (!r.ok) return;
+    const L = (await r.json()).produits; if (!Array.isArray(L) || !charger(L)) return;
+    try { localStorage.setItem("emr-produits", JSON.stringify(L)); } catch (e) {}
+    const avant = cart.length; cart = cart.filter(l => { const x = trouver(l.k); return x && x[1][3]; });
+    if (document.activeElement && document.activeElement.closest(".card select")) document.activeElement.blur();
+    toutMontrer(); if (cart.length < avant) toast("Un produit épuisé a été retiré du panier");
+  } catch (e) {}
+}
+actualiser(); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") actualiser(); });
 const gal = $("#gal"), step = () => gal.querySelector(".look").offsetWidth + 20;
 $("#lPrev").addEventListener("click", () => gal.scrollBy({left: -step(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}));
 $("#lNext").addEventListener("click", () => gal.scrollBy({left: step(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}));
